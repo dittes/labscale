@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LabScale style guide</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="kit.css">
+<script src="shell.js"></script>
+<style>
+  body { overflow: auto; }
+  #app { height: auto; min-height: 100vh; grid-template-rows: 52px 1fr 28px; }
+  main { max-width: 1180px; width: 100%; margin: 0 auto; gap: 18px; }
+  .sg h2 { font-size: 15px; } .sg h3 { margin: 14px 0 6px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .sw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .swatch { border: 1px solid var(--line); border-radius: 9px; overflow: hidden; font-size: 12px; }
+  .swatch div { height: 44px; }
+  .swatch p { margin: 0; padding: 6px 8px; } .swatch code { color: var(--muted); font-size: 11px; display: block; }
+  .demo { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 12px; border: 1px dashed var(--line-2); border-radius: 9px; }
+  .rule { font-size: 12.5px; color: var(--text-2); margin: 6px 0 0; }
+  .bar-demo { display: flex; align-items: center; gap: 6px; padding: 0 12px; height: 52px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; }
+  .bar-demo .n { font-size: 10px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 99px; width: 16px; height: 16px; display: inline-grid; place-items: center; margin-right: 2px; flex: none; }
+  .mono-sm { font-family: var(--mono); font-size: 12px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar"></header>
+  <main class="sg" id="main"></main>
+  <footer id="status"></footer>
+</div>
+<script src="kit.js"></script>
+<script src="pdf.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { $, esc } = Kit;
+  Kit.init({ app: 'LabScale', key: 'sg', icon: '../favicon.svg', report: () => Kit.PDF.report({ title: 'Style guide sample report', subtitle: 'Every report uses this layout', blocks: [{ h: 'Summary' }, { kv: [['Tool', 'Any LabScale tool'], ['Paper', 'A4, light colours']] }, { flags: [{ level: 'ok', text: 'A passed check.' }, { level: 'warn', text: 'A warning with what to do next.' }] }, { fig: document.querySelector('#fig-demo svg'), w: 0.7, caption: 'Figures are vector and keep their units.' }, { table: { head: ['Sample', 'Value (mg/mL)', 'Flag'], rows: [['S01', '1.25', 'in range'], ['S02', '0.04', '< LLOQ']] } }] }),
+    keys: [['T', 'Toggle light / dark on this page']],
+    menus: {
+      File: () => [{ l: 'Open…', h: '⌘O', f: () => Kit.toast('File picker') }, { l: 'Load demo', f: () => Kit.toast('Demo loaded') }, '-', { l: 'PDF report', h: '⌘P', f: () => Kit.report() }, { l: 'Export results (CSV)', f: () => Kit.toast('CSV') }],
+      Edit: () => [{ l: 'Undo', h: '⌘Z', f: () => Kit.toast('Undone') }, '-', { l: 'Rename…', f: () => Kit.ask('Rename', 'Name', 'Sample 1') }],
+      View: () => [{ l: 'Show grid', f: () => { } }],
+      Help: () => [{ l: 'How this tool calculates', f: () => Kit.dlg({ title: 'How it works', body: '<p>Method, formulas and limits, in plain language.</p>' }) }],
+    } });
+  const TOK = [['--bg', 'Page'], ['--panel', 'Bars, cards'], ['--panel-2', 'Inputs, hover'], ['--line', 'Borders'], ['--text', 'Text'], ['--text-2', 'Secondary text'], ['--muted', 'Muted text'], ['--accent', 'Primary, links'], ['--accent-soft', 'Selection'], ['--ok', 'Good'], ['--warn', 'Warning'], ['--bad', 'Problem']];
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  function render() {
+    $('#main').innerHTML = `
+    <div class="card"><h2>LabScale style guide</h2><p class="rule">The living reference for every LabScale tool. The rules are in <span class="mono-sm">STYLEGUIDE.md</span>; this page shows the real components from <span class="mono-sm">kit/</span>. The top bar of this page is the standard one: open the tool switcher on the left and the settings on the right.</p></div>
+    <div class="card"><h2>Top bar</h2>
+      <div class="bar-demo"><span class="n">1</span><b style="white-space:nowrap">▣ ToolScale ▾</b><span class="n">2</span><span class="muted">File Edit View … Help</span><span class="spacer"></span><span class="n">3</span><button class="btn ghost sm">Search commands <kbd>⌘K</kbd></button><span class="n">4</span><button class="btn sm">Open</button><span class="n">5</span><button class="btn primary sm">Primary</button><span class="n">6</span><span class="muted">? ⚙</span></div>
+      <p class="rule">1 Tool switcher (icon, name, chevron) · 2 menus or view tabs · 3 Search commands · 4 Open and other secondary actions, undo / redo, panel toggles · 5 the one primary action · 6 Help, then Settings last. No separate link back to LabScale and no theme toggle in the bar: both live in the switcher and the settings.</p></div>
+    <div class="card"><h2>Colour tokens <span class="chip">${document.documentElement.dataset.theme}</span></h2><div class="sw-grid">${TOK.map(([t, l]) => `<div class="swatch"><div style="background:var(${t})"></div><p>${l}<code>${t} · ${esc(css(t))}</code></p></div>`).join('')}</div>
+      <h3>Chart palette</h3><div class="sw-grid">${Kit.PAL.map((c, i) => `<div class="swatch"><div style="background:${c}"></div><p>Series ${i + 1}<code>${c}</code></p></div>`).join('')}</div></div>
+    <div class="grid2">
+      <div class="card"><h2>Type</h2><div style="font-size:24px;font-weight:650;letter-spacing:-.02em">Raw data in, results out.</div><div style="font-size:15px;font-weight:650;margin-top:8px">Card title 14–15 px</div><p style="margin:6px 0">Body text 13 px, system font stack. Secondary text 12 px.</p><h3>Section label 11 px uppercase</h3><p class="mono-sm">Monospace 12 px: ATGCGT…, 1.234e-5</p></div>
+      <div class="card"><h2>Buttons</h2><div class="demo"><button class="btn primary">Primary</button><button class="btn">Secondary</button><button class="btn ghost">Ghost</button><button class="btn sm">Small</button><button class="btn on">On</button><button class="btn" disabled>Disabled</button></div>
+        <p class="rule">One primary button per bar. Labels that open a dialog end with “…”. Icon-only buttons need <span class="mono-sm">title</span> and <span class="mono-sm">aria-label</span>.</p>
+        <h3>Segmented control</h3><div class="seg"><button class="on">Layout</button><button>Values</button><button>Heat map</button></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>Status</h2><div class="demo"><span class="chip">neutral</span><span class="chip ok">in range</span><span class="chip warn">check</span><span class="chip bad">saturated</span></div>
+        <h3>Flags (worst first)</h3><div class="flag bad">NTC G11 amplified at Cq 33.8: possible contamination.</div><div class="flag warn">Standard 1000: replicate CV 18 % is above 15 %.</div><div class="flag ok">All standards within 80–120 % recovery.</div></div>
+      <div class="card"><h2>Inputs</h2><div class="row"><label class="f">Number <input type="number" value="150"></label><label class="f">Unit <select><option>mM</option><option>µM</option></select></label><label class="f">Text <input value="Sample 1"></label></div><label class="f inline" style="margin-top:8px"><input type="checkbox" checked> Checkbox label</label>
+        <h3>Dialogs and toasts</h3><div class="row"><button class="btn sm" id="d1">Dialog</button><button class="btn sm" id="d2">Ask for a name</button><button class="btn sm" id="d3">Toast</button></div><p class="rule">Never use alert, confirm or prompt.</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card" id="fig-demo"><h2>Figure card${Kit.figButtons('fig-demo', 'styleguide-figure')}</h2>${Kit.plot({ w: 520, h: 280, xlab: 'Concentration (pg/mL)', ylab: 'Signal', logx: true, legend: true, series: [{ x: [10, 30, 100, 300, 1000], y: [0.1, 0.3, 0.9, 1.8, 2.4], type: 'scatter', name: 'Standards', hollow: true }, { x: [8, 20, 50, 120, 300, 800, 1200], y: [0.08, 0.2, 0.47, 1.05, 1.8, 2.35, 2.45], type: 'line', name: '4PL fit' }] })}<p class="note">Axis labels carry quantity and unit. Every figure has PNG, SVG and PDF buttons.</p></div>
+      <div class="card"><h2>Table</h2><table class="t"><tr><th>Sample</th><th class="n">Value (mg/mL)</th><th class="n">CV %</th><th>Flag</th></tr><tr><td>S01</td><td class="n">1.25</td><td class="n">2.1</td><td><span class="chip ok">in range</span></td></tr><tr><td>S02</td><td class="n">0.04</td><td class="n">8.4</td><td><span class="chip warn">&lt; LLOQ</span></td></tr><tr><td>S03</td><td class="n">–</td><td class="n">1.2</td><td><span class="chip bad">outside curve</span></td></tr></table><p class="rule">Numbers right-aligned with tabular digits; units in the header; “–” for no value.</p></div>
+    </div>
+    <div class="card empty" style="max-width:none"><img src="../favicon.svg" alt=""><h1>Data in, results out.</h1><p>Empty state: what the tool does in one or two sentences, a demo and a way to bring your own data.</p><div class="row"><button class="btn primary">Try the demo</button><button class="btn">Open…</button></div><p class="note">Supported formats as a short note.</p></div>
+    <div class="card"><h2>Keyboard</h2><table class="t">${Kit.KEYS.map(([k, d]) => `<tr><td><kbd>${esc(k)}</kbd></td><td>${esc(d)}</td></tr>`).join('')}</table></div>`;
+    $('#d1').onclick = () => Kit.dlg({ title: 'Dialog title', ok: () => Kit.toast('Applied'), okLabel: 'Apply', body: '<p>Short explanation, then the fields.</p>' });
+    $('#d2').onclick = () => Kit.ask('New population', 'Name', 'Gate 1').then((v) => v && Kit.toast('Named ' + v));
+    $('#d3').onclick = () => Kit.toast('Saved');
+    Kit.status('Style guide · tokens update with the appearance setting');
+  }
+  addEventListener('labscale:theme', render);
+  addEventListener('keydown', (e) => { if (e.key === 't' && !Kit.typing(e)) LabShell.setTheme(LabShell.resolved() === 'dark' ? 'light' : 'dark'); });
+  render();
+})();
+</script>
+</body>
+</html>

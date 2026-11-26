@@ -1,13 +1,19 @@
 # LabScale
 
-Browser-based data analysis and graphing workbench (labscale.org). Static files only: no framework, no bundler, no dependencies. Read `README.md` and `FEATURES.md` for the feature list.
+LabScale (labscale.org) is a family of ten browser tools. The data analysis and graphing workbench in `app.html` is called **GraphScale** (icon `graphscale.svg`, PNGs `graphscale-32.png`, `graphscale-180.png`); `favicon.svg` and `logo.svg` stay the LabScale family mark used by the landing page and the imprint. Static files only: no framework, no bundler, no dependencies. Read `README.md` and `FEATURES.md` for the feature list.
 
 ## Files
 
 - `index.html`: landing page with a canvas animation (0/1 streams turn into charts at a 2px "gate" line). `?scene=N` freezes a scene for testing.
-- `app.html`: the workbench. `imprint.html`: imprint and privacy, English only, rendered from `js/legal.js`.
+- `app.html`: GraphScale, the workbench. `imprint.html`: imprint and privacy, English only, rendered from `js/legal.js`.
 - `css/app.css`, `js/*.js`: the app. `build.py` inlines everything into `labscale-standalone.html`; run it after every change.
+- Companion apps in their own folders: `dnascale/`, `qualityscale/`, `moleculescale/`, `docscale/`, plus `assayscale/`, `gelscale/`, `flowscale/`, `spectrascale/`, `calcscale/`. The last five load the shared `kit/kit.css` and `kit/kit.js` (global `Kit`) via `../kit/` plus `kit/pdf.js`. Every tool offers a PDF report (`Kit.init({report})`, ⌘P) and per-figure PNG/SVG/PDF buttons (`Kit.figButtons`); use `Kit.ask` instead of `prompt()`. File menus follow the same order: open/paste/demo, then PDF report and exports, then sessions.
 - `favicon.svg` is the source of the PNG icons (`favicon-32`, `apple-touch-icon`, `icon-192`, `icon-512`).
+
+## Style guide and shared shell
+
+- `STYLEGUIDE.md` holds the UI rules for every tool; `kit/styleguide.html` is the living reference (serve the folder and open `/kit/styleguide.html`).
+- Every tool loads `kit/shell.js` in `<head>` (after any theme script of its own). It turns the brand into the tool switcher, adds the Help and Settings icons, and stores light/dark/system and reduce motion once for all tools (`labscale.settings`). Do not add theme toggles or "back to LabScale" links to a top bar. New tools must be added to the `TOOLS` registry in `kit/shell.js`; tools that predate the kit are wired through its `ADAPT` table.
 
 ## Architecture rules
 

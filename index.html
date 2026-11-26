@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LabScale – Raw data in, usable results out</title>
-<meta name="description" content="Five free workbenches that run entirely in your browser: LabScale for data analysis and graphing, DNAScale for sequences and Sanger traces, QualityScale for sequencing quality control, MoleculeScale for 3D molecules and proteins, DocScale for lab books and papers. No install, no upload.">
+<meta name="description" content="Ten free lab tools that run entirely in your browser: GraphScale for data analysis and graphing, DNAScale for sequences and Sanger traces, QualityScale for sequencing quality control, MoleculeScale for 3D molecules and proteins, DocScale for lab books and papers, AssayScale for plate assays and qPCR, GelScale for gels and blots, FlowScale for flow cytometry, SpectraScale for spectra and CalcScale for lab calculations. No install, no upload.">
 <link rel="canonical" href="https://labscale.org/">
 <meta property="og:title" content="LabScale – raw data in, usable results out">
 <meta property="og:description" content="Free workbenches for data, DNA sequences, molecules and documents. They run in your browser: no install, no upload.">
@@ -86,26 +86,26 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mut);fon
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="logo" href="./" aria-label="LabScale home"><img src="favicon.svg" width="32" height="32" alt=""><span>Lab<b>Scale</b></span></a>
-  <nav class="main" aria-label="Main"><a href="#tools">Tools</a><a href="#how">LabScale</a><a href="#dna">DNAScale</a><a href="#quality">QualityScale</a><a href="#molecules">MoleculeScale</a><a href="#docs">DocScale</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></nav>
+  <nav class="main" aria-label="Main"><a href="#tools">Tools</a><a href="#how">GraphScale</a><a href="#dna">DNAScale</a><a href="#quality">QualityScale</a><a href="#molecules">MoleculeScale</a><a href="#docs">DocScale</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></nav>
   <span class="sp"></span><a class="btn pri sm" href="app.html">Open</a>
 </div></header>
 <main id="main">
 <section class="hero" aria-labelledby="h1">
   <canvas id="heroCv" aria-hidden="true"></canvas>
   <div class="wrap">
-    <p class="eyebrow">LabScale · DNAScale · QualityScale · MoleculeScale · DocScale</p>
+    <p class="eyebrow">LabScale · ten tools for the lab</p>
     <h1 id="h1">Raw data in,<br>usable results out.</h1>
     <p class="lead">Free workbenches for measurements, sequencer traces, molecular structures and lab reports. Drop in a file and get a graph, a consensus sequence, a 3D model or a finished paper. Nothing to install and nothing leaves your device.</p>
-    <div class="cta"><a class="btn pri lg" href="app.html">Open LabScale</a><a class="btn lg" href="#tools">See all five tools</a></div>
+    <div class="cta"><a class="btn pri lg" href="app.html">Open GraphScale</a><a class="btn lg" href="#tools">See all ten tools</a></div>
     <p class="sr">Animation: streams of zeros and ones move from the left and are transformed into line charts, bar charts, scatter plots with a regression line, heat maps, spectra with fitted peaks, sequencer chromatograms, a rotating molecule and a report page.</p>
   </div>
 </section>
 
 <section id="tools"><div class="wrap">
-  <h2>Five workbenches, one idea</h2>
+  <h2>Ten workbenches, one idea</h2>
   <p class="sub">Each tool takes a kind of raw input and turns it into something you can read, publish or build on. They share one look, run offline once loaded, and keep your files on your device.</p>
   <div class="grid g2">
-    <article class="card tool"><div class="hd"><img src="favicon.svg" width="48" height="48" alt=""><div><h3>LabScale</h3><p class="tag">Data analysis and graphing</p></div></div>
+    <article class="card tool"><div class="hd"><img src="graphscale.svg" width="48" height="48" alt=""><div><h3>GraphScale</h3><p class="tag">Data analysis and graphing</p></div></div>
       <p>Worksheets, 110+ chart types, 110+ statistical and signal analyses and curve fitting with confidence bands. Paste a column, get a graph; run a test, get a report.</p>
       <div class="io"><div><b>IN</b><span>CSV, Excel, JSON, HTML tables, pasted columns</span></div><div><b>OUT</b><span>Graphs, test results, fits, PDF, SVG, PPTX, DOCX</span></div></div>
       <div class="cta"><a class="btn pri sm" href="app.html">Open</a><a class="btn sm" href="app.html?sample=1">Try sample data</a></div></article>
@@ -125,12 +125,32 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mut);fon
       <p>Write in LaTeX or Markdown and watch a paginated A4 or Letter preview update as you type, with equations, citations, cross-references and a bundled maths renderer.</p>
       <div class="io"><div><b>IN</b><span>LaTeX, Markdown, BibTeX, images</span></div><div><b>OUT</b><span>PDF, Word, HTML, EPUB, Markdown, ZIP</span></div></div>
       <div class="cta"><a class="btn pri sm" href="docscale/">Open</a></div></article>
+    <article class="card tool"><div class="hd"><img src="assayscale/favicon.svg" width="48" height="48" alt=""><div><h3>AssayScale</h3><p class="tag">Plate assays and qPCR</p></div></div>
+      <p>Lay out a 96- or 384-well plate, paste the reader’s values and get a 4PL or 5PL standard curve, back-calculated standards, LLOQ/ULOQ and sample concentrations. For qPCR: ΔΔCq with efficiency correction, several reference genes, group statistics and melt curves.</p>
+      <div class="io"><div><b>IN</b><span>Plate-reader grids, Cq/Ct tables, RDML, melt data</span></div><div><b>OUT</b><span>Concentrations, fold changes, QC flags, CSV, SVG, PNG</span></div></div>
+      <div class="cta"><a class="btn pri sm" href="assayscale/">Open</a><a class="btn sm" href="assayscale/?demo">ELISA demo</a><a class="btn sm" href="assayscale/?demo=qpcr">qPCR demo</a></div></article>
+    <article class="card tool"><div class="hd"><img src="gelscale/favicon.svg" width="48" height="48" alt=""><div><h3>GelScale</h3><p class="tag">Gels and western blots</p></div></div>
+      <p>Find lanes and bands, size them against the ladder, measure band intensity above background and normalise to a loading control. Saturated bands are flagged and every step goes into an analysis log with the image’s fingerprint.</p>
+      <div class="io"><div><b>IN</b><span>PNG, JPEG, WebP, BMP, uncompressed TIFF</span></div><div><b>OUT</b><span>Band table, sizes, normalised ratios, annotated image, log</span></div></div>
+      <div class="cta"><a class="btn pri sm" href="gelscale/">Open</a><a class="btn sm" href="gelscale/?demo">Try the demo</a></div></article>
+    <article class="card tool"><div class="hd"><img src="flowscale/favicon.svg" width="48" height="48" alt=""><div><h3>FlowScale</h3><p class="tag">Flow cytometry</p></div></div>
+      <p>Open FCS files, apply the stored compensation, look at density plots and histograms on linear, log or biexponential scales, and draw a tree of gates that is applied to every sample for a side-by-side table.</p>
+      <div class="io"><div><b>IN</b><span>FCS 2.0, 3.0, 3.1</span></div><div><b>OUT</b><span>Population statistics, gating templates, CSV, FCS, PNG</span></div></div>
+      <div class="cta"><a class="btn pri sm" href="flowscale/">Open</a><a class="btn sm" href="flowscale/?demo">Try the demo</a></div></article>
+    <article class="card tool"><div class="hd"><img src="spectrascale/favicon.svg" width="48" height="48" alt=""><div><h3>SpectraScale</h3><p class="tag">UV-Vis, IR, Raman, NMR and MS spectra</p></div></div>
+      <p>Overlay and process spectra: baseline correction, smoothing, derivatives, unit conversion, peak picking, integration and a Beer–Lambert calibration from a dilution series.</p>
+      <div class="io"><div><b>IN</b><span>JCAMP-DX, CSV, TXT</span></div><div><b>OUT</b><span>Peak tables, integrals, ε, processed spectra, JCAMP-DX, SVG</span></div></div>
+      <div class="cta"><a class="btn pri sm" href="spectrascale/">Open</a><a class="btn sm" href="spectrascale/?demo">Try the demo</a></div></article>
+    <article class="card tool"><div class="hd"><img src="calcscale/favicon.svg" width="48" height="48" alt=""><div><h3>CalcScale</h3><p class="tag">Lab calculators</p></div></div>
+      <p>Molarity, dilutions, serial dilutions, buffers, molecular weight from a formula, DNA, RNA and protein concentration, copy number, centrifuge speed, cell counts and seeding, all updating as you type.</p>
+      <div class="io"><div><b>IN</b><span>Numbers you type</span></div><div><b>OUT</b><span>Recipes, volumes, concentrations</span></div></div>
+      <div class="cta"><a class="btn pri sm" href="calcscale/">Open</a></div></article>
   </div>
-  <div class="stats" style="margin-top:56px"><div><b>5</b><span>workbenches</span></div><div><b>110+</b><span>chart types</span></div><div><b>110+</b><span>analyses and tests</span></div><div><b>0</b><span>bytes uploaded</span></div></div>
+  <div class="stats" style="margin-top:56px"><div><b>10</b><span>workbenches</span></div><div><b>110+</b><span>chart types</span></div><div><b>110+</b><span>analyses and tests</span></div><div><b>0</b><span>bytes uploaded</span></div></div>
 </div></section>
 
 <section class="alt" id="how"><div class="wrap">
-  <h2>LabScale: four steps from file to figure</h2>
+  <h2>GraphScale: four steps from file to figure</h2>
   <p class="sub">The same workspace carries your measurements from import to a finished, publication-ready result.</p>
   <div class="tabs" role="tablist" aria-label="Workflow"><button role="tab" aria-selected="true" data-t="0">1 · Import</button><button role="tab" aria-selected="false" data-t="1">2 · Analyse</button><button role="tab" aria-selected="false" data-t="2">3 · Plot</button><button role="tab" aria-selected="false" data-t="3">4 · Publish</button></div>
   <div class="stage" id="stage" aria-live="polite"></div>
@@ -238,7 +258,7 @@ as reported by <span class="b">\cite</span>{beer1852}.
 
 <section id="privacy"><div class="wrap">
   <div class="grid g2" style="align-items:center">
-    <div><h2>Your data stays on your device</h2><p class="sub" style="margin-bottom:22px">All five tools are static web apps. Calculations, alignments, 3D rendering and typesetting run in your browser, projects are saved in local storage, and there are no accounts, trackers or cookies.</p>
+    <div><h2>Your data stays on your device</h2><p class="sub" style="margin-bottom:22px">All ten tools are static web apps. Calculations, alignments, 3D rendering and typesetting run in your browser, projects are saved in local storage, and there are no accounts, trackers or cookies.</p>
       <ul style="color:var(--mut);padding-left:20px;margin:0 0 26px"><li>Works offline once loaded</li><li>Open formats throughout: CSV, FASTA, PDB, LaTeX and Markdown in; PDF, SVG, PNG, DOCX, PPTX and structure files out</li><li>Optional components such as the Excel reader load only after you agree</li></ul><a class="btn pri" href="#tools">Choose a tool</a></div>
     <div class="panel"><div class="bar"><i></i><i></i><i></i><span>network activity</span></div><pre><span class="m">// while you analyse</span>
 uploads         <span class="b">0 bytes</span>
@@ -252,16 +272,17 @@ data location   <span class="b">your browser</span></pre></div>
 <section id="faq"><div class="wrap" style="max-width:860px">
   <h2>Questions</h2>
   <details><summary>Is it really free?</summary><p>Yes. There is no sign-up and no paywall. Open a tool and start working.</p></details>
-  <details><summary>How are LabScale, DNAScale, QualityScale, MoleculeScale and DocScale related?</summary><p>They are separate browser apps with the same look and the same privacy approach. They exchange work through ordinary files: export a figure from LabScale as SVG or PNG and place it in a DocScale report, or save a molecule image and use it in a presentation.</p></details>
+  <details><summary>How are the LabScale tools related?</summary><p>They are separate browser apps with the same look and the same privacy approach. They exchange work through ordinary files: export a figure from GraphScale as SVG or PNG and place it in a DocScale report, or save a molecule image and use it in a presentation.</p></details>
   <details><summary>Does my data get uploaded?</summary><p>No. Files you open, sequences you align, structures you draw and results you compute stay in your browser. Only optional helpers, such as the Excel reader, are downloaded, and only after you confirm.</p></details>
   <details><summary>Which files can I import?</summary><p>CSV, TXT and TSV with an import wizard that detects separators, decimal commas, headers, units and dates; Excel workbooks; JSON; HTML tables and XML. You can also paste straight from a spreadsheet.</p></details>
   <details><summary>Can I use my figures in a paper or presentation?</summary><p>Yes. Graphs export as vector PDF, SVG and EPS or as PNG, JPG, TIFF and WebP; reports export as PDF, Word, HTML and Markdown, and all graphs can go into a PowerPoint file.</p></details>
   <details><summary>Which sequencing and structure files can I open?</summary><p>DNAScale reads ABIF (.ab1) and SCF chromatograms plus FASTA, FASTQ, GenBank, EMBL and Clustal files. QualityScale reads FASTQ and FASTA, also gzip-compressed. MoleculeScale reads PDB, MOL/SDF, XYZ, CML, CIF, Gaussian cube files and SMILES strings.</p></details>
+  <details><summary>Which instrument files do the bench tools read?</summary><p>AssayScale reads plate-reader grids and well lists, qPCR result tables with Cq or Ct columns and RDML files. GelScale opens PNG, JPEG, WebP, BMP and uncompressed 8/16-bit TIFF images. FlowScale reads FCS 2.0, 3.0 and 3.1 list-mode files with their spillover matrix. SpectraScale reads JCAMP-DX (including compressed forms) and CSV or text spectra.</p></details>
   <details><summary>How do I choose the right statistical test?</summary><p>The Stats Advisor looks at your columns, checks assumptions such as normality and equal variances, and recommends tests. Every result shows the numbers behind it.</p></details>
   
 </div></section>
 
-<section class="alt band"><div class="wrap"><h2>Ready when your data is.</h2><p>Open a workbench and drop in a file.</p><div class="cta" style="justify-content:center"><a class="btn pri lg" href="app.html">Open LabScale</a><a class="btn lg" href="#tools">Other tools</a></div></div></section>
+<section class="alt band"><div class="wrap"><h2>Ready when your data is.</h2><p>Open a workbench and drop in a file.</p><div class="cta" style="justify-content:center"><a class="btn pri lg" href="app.html">Open GraphScale</a><a class="btn lg" href="#tools">Other tools</a></div></div></section>
 </main>
 <footer><div class="wrap"><a href="imprint.html#imprint">Imprint</a><a href="imprint.html#privacy">Privacy</a></div></footer>
 

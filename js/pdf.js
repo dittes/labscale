@@ -73,14 +73,14 @@ class PDFDoc{
     objs[cat-1]=`<< /Type /Catalog /Pages ${pagesObj} 0 R >>`;objs[pagesObj-1]=`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`;
     let out='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const offs=[];
     objs.forEach((o,i)=>{offs.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});
-    const xr=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n${offs.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R /Info << /Title (LabScale export) /Producer (LabScale) >> >>\nstartxref\n${xr}\n%%EOF`;
+    const xr=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n${offs.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R /Info << /Title (GraphScale export) /Producer (GraphScale) >> >>\nstartxref\n${xr}\n%%EOF`;
     const bytes=new Uint8Array(out.length);for(let i=0;i<out.length;i++)bytes[i]=out.charCodeAt(i)&255;return new Blob([bytes],{type:'application/pdf'})}
 }
 // ---- graph helpers ----
 function graphSize(g){return g.type==='multi'?[1100,720]:['heat','contour','surf3d','wire3d','scat3d'].includes(g.type)?[960,640]:g.type==='pie'||g.type==='polar'||g.type==='radar'?[760,620]:[960,600]}
 function drawGraphTo(c,g,W,H,pal=LIGHT,inLayout=false){const ch=new Chart(null,null,false);ch.getSheet=sheetById;ch.getGraph=graphById;ch.g=g;ch.draw(c,W,H,pal,false);if(!inLayout&&typeof drawMaster==='function')drawMaster(c,W,H)}
 function graphsToPDF(list){const doc=new PDFDoc(),stamp=new Date().toLocaleString();
-  list.forEach((g,i)=>{const[W,H]=graphSize(g);doc.addPage(W,H,(c)=>drawGraphTo(c,g,W,H),{footer:`${g.name}  ·  LabScale  ·  ${stamp}  ·  page ${i+1}/${list.length}`})});
+  list.forEach((g,i)=>{const[W,H]=graphSize(g);doc.addPage(W,H,(c)=>drawGraphTo(c,g,W,H),{footer:`${g.name}  ·  GraphScale  ·  ${stamp}  ·  page ${i+1}/${list.length}`})});
   return doc.build()}
 function graphToPNGUrl(g,scale=2){const[W,H]=graphSize(g),cv=document.createElement('canvas');cv.width=W*scale;cv.height=H*scale;const c=cv.getContext('2d');c.scale(scale,scale);drawGraphTo(c,g,W,H);return cv.toDataURL('image/png')}
 function exportPDF(list,name){if(!list.length)return alert('No graphs to export.');download(name,graphsToPDF(list))}
@@ -89,4 +89,4 @@ async function printHTML(html){
   a.innerHTML=html;await Promise.all([...a.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve()));
   const clean=()=>{a.innerHTML='';window.removeEventListener('afterprint',clean)};window.addEventListener('afterprint',clean);window.print()}
 function printGraphs(list){if(!list.length)return alert('No graphs to print.');
-  printHTML(list.map(g=>`<figure class="pf"><img src="${graphToPNGUrl(g,3)}" alt="${esc(g.name)}"><figcaption>${esc(g.name)} · LabScale</figcaption></figure>`).join(''))}
+  printHTML(list.map(g=>`<figure class="pf"><img src="${graphToPNGUrl(g,3)}" alt="${esc(g.name)}"><figcaption>${esc(g.name)} · GraphScale</figcaption></figure>`).join(''))}

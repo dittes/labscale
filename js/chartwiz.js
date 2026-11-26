@@ -231,7 +231,7 @@ function cwStep4(b){
         const fig=`<figure style="margin:0;max-width:960px">${svg}</figure>`;
         if(p==='svgcode'){await navigator.clipboard.writeText(svg);cwMsg('SVG code copied')}else if(p==='embed'){await navigator.clipboard.writeText(fig);cwMsg('Embed code copied: paste it into any web page')}
         else{const doc=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(cw.g.title||cw.name)}</title><style>body{margin:0;padding:24px;background:${cwPal().bg};font-family:system-ui,sans-serif;display:flex;justify-content:center}figure{width:100%;max-width:960px}</style></head><body>${fig}</body></html>`;download(nm+'.html',new Blob([doc],{type:'text/html'}));cwMsg('Web page saved')}}
-      else if(p==='pptx'){download(nm+'.pptx',pptxBlob([cw.g],cw.g.title||'LabScale'));cwMsg('PowerPoint saved')}
+      else if(p==='pptx'){download(nm+'.pptx',pptxBlob([cw.g],cw.g.title||'GraphScale'));cwMsg('PowerPoint saved')}
       else if(p==='csv'){const sh=cw.sh,N=NR(sh),q=v=>{const s=v==null||(typeof v==='number'&&Number.isNaN(v))?'':String(v);return/[",\n;]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
         download(nm+'-data.csv',new Blob([[sh.cols.map((c,i)=>q(c.name||L(i))).join(',')].concat(Array.from({length:N},(_,r)=>sh.cols.map(c=>q(c.d[r])).join(','))).join('\n')],{type:'text/csv'}));cwMsg('CSV saved')}
       else if(p==='open')cwFinish();

@@ -1,4 +1,6 @@
-# LabScale – feature list
+# GraphScale – feature list
+
+GraphScale (`app.html`) is the data analysis and graphing workbench of the LabScale family; it was called LabScale before the family grew.
 
 Legend: ✅ built in the first version · 🆕 added in this round · ⛔ not built (needs much more work)
 
@@ -38,7 +40,8 @@ Legend: ✅ built in the first version · 🆕 added in this round · ⛔ not bu
 - 🆕 Anderson–Darling normality, Wilcoxon signed-rank, Fisher exact test
 - 🆕 binary logistic regression with odds ratios + ROC curve / AUC
 - 🆕 Kaplan–Meier survival with log-rank test
-- ⛔ repeated-measures ANOVA, MANOVA, Cox regression, power analysis
+- ✅ repeated-measures ANOVA, Cox regression and power analysis (added in later rounds)
+- 🆕 one-way MANOVA (Wilks, Pillai, Hotelling–Lawley, Roy) with univariate follow-ups (`js/analysis9.js`)
 
 ## Fitting
 - ✅ linear / polynomial / multiple regression, nonlinear fit (14 models + custom)
@@ -132,7 +135,7 @@ Gadgets panel and all dialogs can be dragged by their title bar; the gadgets pan
 ## LabScale start page
 `index.html` is the public landing page for labscale.org: an animated hero in which streams of 0 and 1 flow through a “LabScale” gate and turn into line, bar, scatter + regression, heat-map and spectrum charts drawn in monospace characters (respects reduced-motion and dark mode, pauses off-screen), followed by a four-step workflow explorer, feature cards, chart-type overview, privacy section, FAQ and an **Open** button that launches the workbench (`app.html`; `app.html?sample=spectrum` opens straight into a sample graph). `imprint.html` serves the imprint, privacy notice and licences.
 
-**Brand:** the LabScale mark (`favicon.svg`, `logo.svg` lockup, PNG icons) shows data dots passing a dotted gate and becoming a rising chart; used on the start page, in the app header, the imprint page and as favicon. The start-page accent is the same blue as the app (#2563eb light, #5b9bff dark).
+**Brand:** the LabScale family mark (`favicon.svg`, `logo.svg` lockup, PNG icons) is used on the start page, the imprint page and as the site favicon. GraphScale has its own icon (`graphscale.svg`: axes, bars and a line with data points) in the app header and browser tab. The start-page accent is the same blue as the app (#2563eb light, #5b9bff dark).
 
 ## Navigation model (single layout)
 The classic ribbon has been removed. Navigation now has three levels, following the Nielsen Norman Group guidance on contextual menus (secondary actions only, visible “⋯” trigger, grouped by object, short named menus, keyboard access):

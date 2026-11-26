@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CalcScale — Lab calculators</title>
+<meta name="description" content="Everyday lab calculators: molarity, dilutions, serial dilutions, buffers (Henderson–Hasselbalch), molecular weight from a formula, nucleic acid and protein concentration, copy number, centrifuge RPM ↔ RCF, cell seeding and unit conversion.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+  body { overflow: auto; }
+  #app { height: auto; min-height: 100vh; grid-template-rows: 52px 1fr 28px; }
+  main { max-width: 1280px; width: 100%; margin: 0 auto; }
+  .calcs { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .calc .row { margin-bottom: 8px; align-items: flex-end; }
+  .calc input[type=number] { width: 110px; }
+  .calc select { max-width: 120px; }
+  .res { margin-top: 6px; padding: 9px 11px; border-radius: 8px; background: var(--accent-soft); color: var(--text); font-size: 13.5px; }
+  .res b { color: var(--accent); font-size: 15px; }
+  .solve { font-size: 11.5px; color: var(--muted); }
+  #q { width: 100%; max-width: 380px; }
+  .calc[hidden] { display: none; }
+</style>
+<script src="../kit/shell.js"></script>
+</head>
+<body>
+<div id="app">
+  <header class="topbar"></header>
+  <main>
+    <div class="row"><h1 style="margin:0;font-size:20px;letter-spacing:-.01em">Lab calculators</h1><span class="spacer"></span><input id="q" placeholder="Filter calculators…" aria-label="Filter calculators"></div>
+    <div class="calcs" id="calcs"></div>
+  </main>
+  <footer id="status"></footer>
+</div>
+<script src="../kit/kit.js"></script>
+<script src="../kit/pdf.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

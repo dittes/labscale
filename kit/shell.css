@@ -1,0 +1,57 @@
+/* LabScale shell: tool switcher, settings popover and header icons, shared by every LabScale tool.
+   Self-contained colours so it looks the same whatever CSS the host app uses. */
+:root { --lsx-bg: #fff; --lsx-bg2: #f6f7f9; --lsx-line: #d9dde5; --lsx-text: #1c2230; --lsx-muted: #667085; --lsx-acc: #2563eb; --lsx-accsoft: #e3ecff; --lsx-bad: #d1344a; --lsx-shadow: 0 12px 32px -8px rgba(16,24,40,.22), 0 2px 6px rgba(16,24,40,.08); }
+:root[data-theme="dark"] { --lsx-bg: #1d232e; --lsx-bg2: #232a36; --lsx-line: #2f3644; --lsx-text: #e6e9ef; --lsx-muted: #8b94a5; --lsx-acc: #5b9bff; --lsx-accsoft: #1d2a42; --lsx-bad: #ff6b81; --lsx-shadow: 0 16px 40px -8px rgba(0,0,0,.7), 0 2px 6px rgba(0,0,0,.4); }
+
+/* brand becomes the tool switcher */
+.lsx-brand { cursor: pointer; border-radius: 8px; padding: 3px 6px 3px 4px !important; margin-left: -4px; user-select: none; display: inline-flex !important; align-items: center; gap: 0 !important; color: inherit; text-decoration: none; background: transparent; border: 0; font: inherit; }
+.lsx-brand:hover, .lsx-brand[aria-expanded="true"] { background: color-mix(in srgb, var(--lsx-text) 7%, transparent); }
+.lsx-brand:focus-visible, .lsx-icon:focus-visible, .lsx-pop button:focus-visible, .lsx-pop a:focus-visible { outline: 2px solid var(--lsx-acc); outline-offset: 1px; }
+.lsx-brand > img, .lsx-brand > svg:not(.lsx-chev) { margin-right: 8px; }
+.lsx-chev { margin-left: 6px; width: 14px; height: 14px; flex: none; opacity: .55; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* header icon buttons added by the shell (help, settings) */
+.lsx-icon { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 7px; border: 0; background: transparent; color: var(--lsx-muted); cursor: pointer; flex: none; padding: 0; }
+.lsx-icon:hover, .lsx-icon[aria-expanded="true"] { background: color-mix(in srgb, var(--lsx-text) 8%, transparent); color: var(--lsx-text); }
+.lsx-icon svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* popovers */
+.lsx-pop { position: fixed; z-index: 10000; background: var(--lsx-bg); color: var(--lsx-text); border: 1px solid var(--lsx-line); border-radius: 12px; box-shadow: var(--lsx-shadow); font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif; max-height: calc(100vh - 70px); overflow: auto; }
+.lsx-pop h4 { margin: 0; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--lsx-muted); font-weight: 650; }
+.lsx-apps { width: 360px; padding: 8px; }
+.lsx-apps .lsx-h { display: flex; align-items: center; padding: 6px 8px 8px; }
+.lsx-app { display: flex; align-items: center; gap: 11px; padding: 7px 8px; border-radius: 8px; color: var(--lsx-text); text-decoration: none; }
+.lsx-app:hover, .lsx-app:focus { background: var(--lsx-bg2); outline: none; }
+.lsx-app.cur { background: var(--lsx-accsoft); }
+.lsx-app img { width: 30px; height: 30px; border-radius: 7px; flex: none; }
+.lsx-app i { width: 30px; height: 30px; border-radius: 7px; flex: none; display: grid; place-items: center; background: var(--lsx-acc); color: #fff; font-style: normal; font-weight: 700; }
+.lsx-app b { display: block; font-weight: 600; font-size: 13px; }
+.lsx-app span { display: block; font-size: 11.5px; color: var(--lsx-muted); }
+.lsx-app em { margin-left: auto; font-style: normal; font-size: 11px; color: var(--lsx-acc); font-weight: 600; }
+.lsx-foot { border-top: 1px solid var(--lsx-line); margin-top: 6px; padding: 8px 8px 2px; display: flex; gap: 14px; font-size: 12px; }
+.lsx-foot a { color: var(--lsx-muted); text-decoration: none; } .lsx-foot a:hover { color: var(--lsx-acc); }
+.lsx-set { width: 320px; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.lsx-set .lsx-title { font-weight: 650; font-size: 14px; display: flex; align-items: center; }
+.lsx-set .lsx-title span { margin-left: auto; font-weight: 400; font-size: 11.5px; color: var(--lsx-muted); }
+.lsx-sec { display: flex; flex-direction: column; gap: 7px; }
+.lsx-seg { display: flex; background: var(--lsx-bg2); border: 1px solid var(--lsx-line); border-radius: 9px; padding: 2px; gap: 2px; }
+.lsx-seg button { flex: 1; border: 0; background: transparent; padding: 5px 8px; border-radius: 7px; cursor: pointer; color: var(--lsx-muted); font: inherit; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.lsx-seg button svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lsx-seg button[aria-pressed="true"] { background: var(--lsx-bg); color: var(--lsx-acc); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.lsx-row { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.lsx-row input { margin: 0; accent-color: var(--lsx-acc); }
+.lsx-note { font-size: 12px; color: var(--lsx-muted); margin: 0; }
+.lsx-btn { align-self: flex-start; border: 1px solid var(--lsx-line); background: var(--lsx-bg); color: var(--lsx-text); border-radius: 7px; padding: 5px 10px; cursor: pointer; font: inherit; font-weight: 500; }
+.lsx-btn:hover { background: var(--lsx-bg2); }
+.lsx-btn.danger { color: var(--lsx-bad); }
+.lsx-btn.primary { background: var(--lsx-acc); border-color: var(--lsx-acc); color: #fff; }
+.lsx-dlg { border: 1px solid var(--lsx-line); border-radius: 12px; background: var(--lsx-bg); color: var(--lsx-text); box-shadow: var(--lsx-shadow); padding: 18px; max-width: min(440px, calc(100vw - 32px)); font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif; }
+.lsx-dlg::backdrop { background: rgba(10,14,22,.35); }
+.lsx-dlg h3 { margin: 0 0 8px; font-size: 15px; }
+.lsx-dlg .lsx-acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+/* reduce motion (LabScale setting) */
+:root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+/* theme toggles of the older tools are replaced by the settings popover */
+.lsx-hidden { display: none !important; }
+@media (max-width: 600px) { .lsx-brand .lsx-name-sub { display: none; } .lsx-apps { width: calc(100vw - 16px); } }

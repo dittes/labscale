@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LabScale</title>
-<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMYWJTY2FsZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyNTYzZWIiLz4KICA8Y2lyY2xlIGN4PSIyOCIgY3k9IjI4IiByPSIxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8cGF0aCBkPSJNNDAgNDBsMTQgMTQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTkgMzNsNy04IDUgNiA3LTkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0LjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" type="image/svg+xml">
+<title>GraphScale – data analysis and graphing</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJHcmFwaFNjYWxlIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNSIgZmlsbD0iIzI1NjNlYiIvPgogIDxwYXRoIGQ9Ik0xMyAxMnYzOWg0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIuNyIvPgogIDxnIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yOCI+CiAgICA8cmVjdCB4PSIxOSIgeT0iMzYiIHdpZHRoPSI3IiBoZWlnaHQ9IjEyIiByeD0iMS41Ii8+CiAgICA8cmVjdCB4PSIzMCIgeT0iMzAiIHdpZHRoPSI3IiBoZWlnaHQ9IjE4IiByeD0iMS41Ii8+CiAgICA8cmVjdCB4PSI0MSIgeT0iMjIiIHdpZHRoPSI3IiBoZWlnaHQ9IjI2IiByeD0iMS41Ii8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0xNyA0MS41IDIyLjUgMzguNSAzMy41IDI1IDQ0LjUgMTcuNSA1MCAxNC41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8ZyBmaWxsPSIjZmZmIj4KICAgIDxjaXJjbGUgY3g9IjIyLjUiIGN5PSIzOC41IiByPSIzLjQiLz4KICAgIDxjaXJjbGUgY3g9IjMzLjUiIGN5PSIyNSIgcj0iMy40Ii8+CiAgICA8Y2lyY2xlIGN4PSI0NC41IiBjeT0iMTcuNSIgcj0iMy40Ii8+CiAgPC9nPgo8L3N2Zz4K" type="image/svg+xml">
 <style>:root{--bg:#eef0f4;--panel:#fff;--panel2:#f6f7f9;--ink:#1c2230;--mut:#667085;--line:#d9dde5;--acc:#2563eb;--acc2:#e3ecff;--warn:#c2410c;--ok:#15803d;--sel:rgba(37,99,235,.14);--rh:24px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1218;--panel:#171c25;--panel2:#1d232e;--ink:#e6e9ef;--mut:#8b94a5;--line:#2a313e;--acc:#5b9bff;--acc2:#1d2a42;--warn:#fb923c;--ok:#4ade80;--sel:rgba(91,155,255,.2)}}
 :root[data-theme=dark]{--bg:#0e1218;--panel:#171c25;--panel2:#1d232e;--ink:#e6e9ef;--mut:#8b94a5;--line:#2a313e;--acc:#5b9bff;--acc2:#1d2a42;--warn:#fb923c;--ok:#4ade80;--sel:rgba(91,155,255,.2)}
@@ -293,11 +293,244 @@ body{font-variant-emoji:text}#bSet,#bHist{display:inline-flex;align-items:center
   #bSearch span{display:none}
 }
 </style>
+<style data-lsx="1">/* LabScale shell: tool switcher, settings popover and header icons, shared by every LabScale tool.
+   Self-contained colours so it looks the same whatever CSS the host app uses. */
+:root { --lsx-bg: #fff; --lsx-bg2: #f6f7f9; --lsx-line: #d9dde5; --lsx-text: #1c2230; --lsx-muted: #667085; --lsx-acc: #2563eb; --lsx-accsoft: #e3ecff; --lsx-bad: #d1344a; --lsx-shadow: 0 12px 32px -8px rgba(16,24,40,.22), 0 2px 6px rgba(16,24,40,.08); }
+:root[data-theme="dark"] { --lsx-bg: #1d232e; --lsx-bg2: #232a36; --lsx-line: #2f3644; --lsx-text: #e6e9ef; --lsx-muted: #8b94a5; --lsx-acc: #5b9bff; --lsx-accsoft: #1d2a42; --lsx-bad: #ff6b81; --lsx-shadow: 0 16px 40px -8px rgba(0,0,0,.7), 0 2px 6px rgba(0,0,0,.4); }
+
+/* brand becomes the tool switcher */
+.lsx-brand { cursor: pointer; border-radius: 8px; padding: 3px 6px 3px 4px !important; margin-left: -4px; user-select: none; display: inline-flex !important; align-items: center; gap: 0 !important; color: inherit; text-decoration: none; background: transparent; border: 0; font: inherit; }
+.lsx-brand:hover, .lsx-brand[aria-expanded="true"] { background: color-mix(in srgb, var(--lsx-text) 7%, transparent); }
+.lsx-brand:focus-visible, .lsx-icon:focus-visible, .lsx-pop button:focus-visible, .lsx-pop a:focus-visible { outline: 2px solid var(--lsx-acc); outline-offset: 1px; }
+.lsx-brand > img, .lsx-brand > svg:not(.lsx-chev) { margin-right: 8px; }
+.lsx-chev { margin-left: 6px; width: 14px; height: 14px; flex: none; opacity: .55; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* header icon buttons added by the shell (help, settings) */
+.lsx-icon { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 7px; border: 0; background: transparent; color: var(--lsx-muted); cursor: pointer; flex: none; padding: 0; }
+.lsx-icon:hover, .lsx-icon[aria-expanded="true"] { background: color-mix(in srgb, var(--lsx-text) 8%, transparent); color: var(--lsx-text); }
+.lsx-icon svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* popovers */
+.lsx-pop { position: fixed; z-index: 10000; background: var(--lsx-bg); color: var(--lsx-text); border: 1px solid var(--lsx-line); border-radius: 12px; box-shadow: var(--lsx-shadow); font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif; max-height: calc(100vh - 70px); overflow: auto; }
+.lsx-pop h4 { margin: 0; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--lsx-muted); font-weight: 650; }
+.lsx-apps { width: 360px; padding: 8px; }
+.lsx-apps .lsx-h { display: flex; align-items: center; padding: 6px 8px 8px; }
+.lsx-app { display: flex; align-items: center; gap: 11px; padding: 7px 8px; border-radius: 8px; color: var(--lsx-text); text-decoration: none; }
+.lsx-app:hover, .lsx-app:focus { background: var(--lsx-bg2); outline: none; }
+.lsx-app.cur { background: var(--lsx-accsoft); }
+.lsx-app img { width: 30px; height: 30px; border-radius: 7px; flex: none; }
+.lsx-app i { width: 30px; height: 30px; border-radius: 7px; flex: none; display: grid; place-items: center; background: var(--lsx-acc); color: #fff; font-style: normal; font-weight: 700; }
+.lsx-app b { display: block; font-weight: 600; font-size: 13px; }
+.lsx-app span { display: block; font-size: 11.5px; color: var(--lsx-muted); }
+.lsx-app em { margin-left: auto; font-style: normal; font-size: 11px; color: var(--lsx-acc); font-weight: 600; }
+.lsx-foot { border-top: 1px solid var(--lsx-line); margin-top: 6px; padding: 8px 8px 2px; display: flex; gap: 14px; font-size: 12px; }
+.lsx-foot a { color: var(--lsx-muted); text-decoration: none; } .lsx-foot a:hover { color: var(--lsx-acc); }
+.lsx-set { width: 320px; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.lsx-set .lsx-title { font-weight: 650; font-size: 14px; display: flex; align-items: center; }
+.lsx-set .lsx-title span { margin-left: auto; font-weight: 400; font-size: 11.5px; color: var(--lsx-muted); }
+.lsx-sec { display: flex; flex-direction: column; gap: 7px; }
+.lsx-seg { display: flex; background: var(--lsx-bg2); border: 1px solid var(--lsx-line); border-radius: 9px; padding: 2px; gap: 2px; }
+.lsx-seg button { flex: 1; border: 0; background: transparent; padding: 5px 8px; border-radius: 7px; cursor: pointer; color: var(--lsx-muted); font: inherit; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.lsx-seg button svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lsx-seg button[aria-pressed="true"] { background: var(--lsx-bg); color: var(--lsx-acc); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.lsx-row { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.lsx-row input { margin: 0; accent-color: var(--lsx-acc); }
+.lsx-note { font-size: 12px; color: var(--lsx-muted); margin: 0; }
+.lsx-btn { align-self: flex-start; border: 1px solid var(--lsx-line); background: var(--lsx-bg); color: var(--lsx-text); border-radius: 7px; padding: 5px 10px; cursor: pointer; font: inherit; font-weight: 500; }
+.lsx-btn:hover { background: var(--lsx-bg2); }
+.lsx-btn.danger { color: var(--lsx-bad); }
+.lsx-btn.primary { background: var(--lsx-acc); border-color: var(--lsx-acc); color: #fff; }
+.lsx-dlg { border: 1px solid var(--lsx-line); border-radius: 12px; background: var(--lsx-bg); color: var(--lsx-text); box-shadow: var(--lsx-shadow); padding: 18px; max-width: min(440px, calc(100vw - 32px)); font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif; }
+.lsx-dlg::backdrop { background: rgba(10,14,22,.35); }
+.lsx-dlg h3 { margin: 0 0 8px; font-size: 15px; }
+.lsx-dlg .lsx-acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+/* reduce motion (LabScale setting) */
+:root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+/* theme toggles of the older tools are replaced by the settings popover */
+.lsx-hidden { display: none !important; }
+@media (max-width: 600px) { .lsx-brand .lsx-name-sub { display: none; } .lsx-apps { width: calc(100vw - 16px); } }
+</style><script>/* LabScale shell: the pieces every LabScale tool shares in its top bar.
+   - Tool switcher on the brand (icon + name + chevron) listing all tools and the LabScale home page.
+   - Settings popover behind a gear icon: appearance (system / light / dark), reduce motion, the tool's own
+     settings and the data the tool keeps in this browser.
+   - One appearance setting for all tools (localStorage "labscale.settings"), applied before first paint.
+   Load it in <head> after any theme script of the host app: <script src="../kit/shell.js"><\/script>.
+   The newer tools mount it from Kit.init; the older ones are mounted by the adapters below. Global: LabShell. */
+(function () {
+  'use strict';
+  /* inlined into labscale-standalone.html there is no script URL: link the tools on labscale.org instead */
+  const me = document.currentScript, SRC = me && me.src, ROOT = SRC ? new URL('..', SRC).href : 'https://labscale.org/';
+  if (SRC && !document.querySelector('[data-lsx]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('shell.css', SRC).href; l.dataset.lsx = '1'; document.head.appendChild(l); }
+
+  const TOOLS = [
+    { id: 'graphscale', name: 'GraphScale', href: 'app.html', icon: 'graphscale.svg', tag: 'Data analysis and graphing' },
+    { id: 'assayscale', name: 'AssayScale', href: 'assayscale/', tag: 'Plate assays and qPCR' },
+    { id: 'gelscale', name: 'GelScale', href: 'gelscale/', tag: 'Gels and western blots' },
+    { id: 'flowscale', name: 'FlowScale', href: 'flowscale/', tag: 'Flow cytometry' },
+    { id: 'spectrascale', name: 'SpectraScale', href: 'spectrascale/', tag: 'Spectra: UV-Vis, IR, Raman, NMR, MS' },
+    { id: 'dnascale', name: 'DNAScale', href: 'dnascale/', tag: 'Sequences and Sanger traces' },
+    { id: 'qualityscale', name: 'QualityScale', href: 'qualityscale/', tag: 'Sequencing quality control' },
+    { id: 'moleculescale', name: 'MoleculeScale', href: 'moleculescale/', tag: '3D molecules, proteins and crystals' },
+    { id: 'docscale', name: 'DocScale', href: 'docscale/', tag: 'Lab books, reports and papers' },
+    { id: 'calcscale', name: 'CalcScale', href: 'calcscale/', tag: 'Lab calculators' },
+  ];
+  TOOLS.forEach((t) => { t.url = ROOT + t.href; t.img = SRC ? ROOT + (t.icon || t.href + 'favicon.svg') : ''; });
+  const here = (() => { const p = location.pathname; const t = TOOLS.find((x) => x.id !== 'graphscale' && p.includes('/' + x.id + '/')); return t ? t.id : /app\.html$|labscale-standalone/.test(p) ? 'graphscale' : ''; })();
+
+  /* ---------- preferences ---------- */
+  const KEY = 'labscale.settings';
+  /* per-tool theme keys of the older tools: read once to migrate, then kept in sync because those tools still read them */
+  const LEGACY = { graphscale: 'labanalysis.theme', dnascale: 'bw-theme', qualityscale: 'qs-theme', moleculescale: 'ms-theme' };
+  const OBSOLETE = { assayscale: 'as-theme', gelscale: 'gs-theme', flowscale: 'fs-theme', spectrascale: 'sp-theme', calcscale: 'cs-theme' };
+  const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }, del(k) { try { localStorage.removeItem(k); } catch (e) { } } };
+  let prefs = { theme: 'system', motion: 'system' };
+  try { const s = JSON.parse(ls.get(KEY) || 'null'); if (s) prefs = Object.assign(prefs, s); else { const old = ls.get(LEGACY[here] || OBSOLETE[here]); if (old === 'light' || old === 'dark') prefs.theme = old; } } catch (e) { }
+  if (OBSOLETE[here]) ls.del(OBSOLETE[here]);
+  const saveP = () => ls.set(KEY, JSON.stringify(prefs));
+  const mqDark = matchMedia('(prefers-color-scheme: dark)'), mqMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const resolved = () => (prefs.theme === 'system' ? (mqDark.matches ? 'dark' : 'light') : prefs.theme);
+  const root = document.documentElement;
+  function writeLegacy() {
+    const k = LEGACY[here]; if (k) { if (prefs.theme === 'system' && here === 'graphscale') ls.del(k); else ls.set(k, resolved()); }
+    if (here === 'docscale') { try { const s = JSON.parse(ls.get('ds.settings') || '{}'); s.theme = prefs.theme === 'system' ? 'auto' : prefs.theme; ls.set('ds.settings', JSON.stringify(s)); } catch (e) { } }
+  }
+  const applyMotion = () => { if (prefs.motion === 'reduce') root.dataset.motion = 'reduce'; else delete root.dataset.motion; };
+  root.dataset.theme = resolved(); applyMotion(); writeLegacy();
+
+  /* tell the host app; older apps are switched through their own toggle so their canvases redraw */
+  const hooks = [];
+  function applyTheme() {
+    const t = resolved(); writeLegacy();
+    const ad = ADAPT[here];
+    if (ad && ad.toggle && root.dataset.theme !== t) { const b = document.querySelector(ad.toggle); if (b) b.click(); }
+    if (ad && ad.apply) ad.apply(t);
+    root.dataset.theme = t;
+    hooks.forEach((f) => { try { f(t); } catch (e) { console.error(e); } });
+    window.dispatchEvent(new CustomEvent('labscale:theme', { detail: t }));
+  }
+  const onSys = () => { if (prefs.theme === 'system') applyTheme(); };
+  mqDark.addEventListener ? mqDark.addEventListener('change', onSys) : mqDark.addListener(onSys);
+  /* another tab changed the setting */
+  addEventListener('storage', (e) => { if (e.key === KEY && e.newValue) { try { prefs = Object.assign(prefs, JSON.parse(e.newValue)); applyTheme(); applyMotion(); } catch (x) { } } });
+
+  /* ---------- small helpers ---------- */
+  const el = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstElementChild; };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const SVG = {
+    chev: '<svg class="lsx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    gear: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+    help: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 17.5h.01"/></svg>',
+    sys: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+    sun: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+  };
+
+  /* ---------- popovers ---------- */
+  let pop = null, popAnchor = null;
+  function closePop() { if (pop) { pop.remove(); pop = null; } if (popAnchor) { popAnchor.setAttribute('aria-expanded', 'false'); popAnchor.focus({ preventScroll: true }); popAnchor = null; } }
+  function openPop(anchor, node, align) {
+    const again = popAnchor === anchor; closePop(); if (again) return;
+    document.body.appendChild(node); pop = node; popAnchor = anchor; anchor.setAttribute('aria-expanded', 'true');
+    const r = anchor.getBoundingClientRect(), w = node.offsetWidth;
+    node.style.top = Math.round(r.bottom + 6) + 'px';
+    node.style.left = Math.round(Math.max(8, Math.min(align === 'right' ? r.right - w : r.left, innerWidth - w - 8))) + 'px';
+    const f = node.querySelector('[aria-current], a, button, input'); if (f) f.focus({ preventScroll: true });
+  }
+  document.addEventListener('mousedown', (e) => { if (pop && !pop.contains(e.target) && !(popAnchor && popAnchor.contains(e.target))) closePop(); }, true);
+  addEventListener('keydown', (e) => {
+    if (!pop) return;
+    if (e.key === 'Escape') { e.stopPropagation(); closePop(); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const items = [...pop.querySelectorAll('.lsx-app, .lsx-foot a')]; if (!items.length) return; e.preventDefault(); const i = items.indexOf(document.activeElement); items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus(); }
+  }, true);
+  addEventListener('resize', closePop);
+
+  function appsPop() {
+    return el(`<div class="lsx-pop lsx-apps" role="menu" aria-label="LabScale tools"><div class="lsx-h"><h4>LabScale tools</h4></div>
+      ${TOOLS.map((t) => `<a class="lsx-app ${t.id === here ? 'cur' : ''}" role="menuitem" href="${t.url}" ${t.id === here ? 'aria-current="page"' : ''}>${t.img ? `<img src="${t.img}" alt="">` : `<i>${t.name[0]}</i>`}<div><b>${t.name}</b><span>${esc(t.tag)}</span></div>${t.id === here ? '<em>Open</em>' : ''}</a>`).join('')}
+      <div class="lsx-foot"><a href="${ROOT}index.html">LabScale home</a><a href="${ROOT}imprint.html#imprint">Imprint</a><a href="${ROOT}imprint.html#privacy">Privacy</a></div></div>`);
+  }
+  function dataKeys(prefixes) { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (prefixes.some((p) => k.startsWith(p))) out.push(k); } } catch (e) { } return out; }
+  function settingsPop(o) {
+    const name = o.name || (TOOLS.find((t) => t.id === here) || {}).name || 'This tool';
+    const keys = dataKeys(o.data || []);
+    const n = el(`<div class="lsx-pop lsx-set" role="dialog" aria-label="Settings">
+      <div class="lsx-title">Settings<span>all LabScale tools</span></div>
+      <div class="lsx-sec"><h4>Appearance</h4><div class="lsx-seg" role="group" aria-label="Appearance">
+        <button data-th="system" aria-pressed="${prefs.theme === 'system'}">${SVG.sys}System</button><button data-th="light" aria-pressed="${prefs.theme === 'light'}">${SVG.sun}Light</button><button data-th="dark" aria-pressed="${prefs.theme === 'dark'}">${SVG.moon}Dark</button></div></div>
+      <div class="lsx-sec"><h4>Motion</h4><label class="lsx-row"><input type="checkbox" id="lsxMotion" ${prefs.motion === 'reduce' || (prefs.motion === 'system' && mqMotion.matches) ? 'checked' : ''}> Reduce motion</label></div>
+      ${o.settings && (!o.settings.when || o.settings.when()) ? `<div class="lsx-sec"><h4>${esc(name)}</h4><button class="lsx-btn" id="lsxApp">${esc(o.settings.label)}</button></div>` : ''}
+      <div class="lsx-sec"><h4>Data on this device</h4><p class="lsx-note">${esc(name)} never uploads your files. ${keys.length ? `It keeps ${keys.length} item${keys.length > 1 ? 's' : ''} (settings${o.dataNote ? ', ' + esc(o.dataNote) : ''}) in this browser.` : 'It has nothing stored in this browser.'}</p>
+        ${keys.length ? `<button class="lsx-btn danger" id="lsxDel">Delete ${esc(name)} data…</button>` : ''}</div></div>`);
+    n.querySelectorAll('[data-th]').forEach((b) => (b.onclick = () => { prefs.theme = b.dataset.th; saveP(); n.querySelectorAll('[data-th]').forEach((x) => x.setAttribute('aria-pressed', x === b)); applyTheme(); }));
+    n.querySelector('#lsxMotion').onchange = (e) => { prefs.motion = e.target.checked ? 'reduce' : 'off'; saveP(); applyMotion(); };
+    const ab = n.querySelector('#lsxApp'); if (ab) ab.onclick = () => { closePop(); o.settings.run(); };
+    const db = n.querySelector('#lsxDel'); if (db) db.onclick = () => { closePop(); confirmDelete(name, keys, o.dataNote); };
+    return n;
+  }
+  function confirmDelete(name, keys, note) {
+    const d = el(`<dialog class="lsx-dlg"><h3>Delete ${esc(name)} data?</h3><p>This permanently removes ${keys.length} item${keys.length > 1 ? 's' : ''} that ${esc(name)} saved in this browser${note ? ' (' + esc(note) + ')' : ''}. Files on your computer are not touched. The appearance setting for all tools is kept.</p><div class="lsx-acts"><button class="lsx-btn" value="cancel">Cancel</button><button class="lsx-btn primary danger" value="ok" style="background:var(--lsx-bad);border-color:var(--lsx-bad)">Delete and reload</button></div></dialog>`);
+    document.body.appendChild(d);
+    d.querySelectorAll('button').forEach((b) => (b.onclick = () => { if (b.value === 'ok') { keys.forEach((k) => ls.del(k)); location.reload(); } d.close(); }));
+    d.addEventListener('close', () => d.remove());
+    d.showModal(); d.querySelector('button').focus();
+  }
+
+  /* ---------- mounting ---------- */
+  function mount(o) {
+    if (o.onTheme) hooks.push(o.onTheme);
+    const brands = [].concat(o.brand || []), bar = o.bar;
+    brands.forEach((b) => {
+      if (!b || b.dataset.lsx) return; b.dataset.lsx = '1';
+      b.classList.add('lsx-brand'); b.setAttribute('role', 'button'); b.tabIndex = 0;
+      b.setAttribute('aria-haspopup', 'menu'); b.setAttribute('aria-expanded', 'false'); b.title = 'Switch LabScale tool';
+      b.insertAdjacentHTML('beforeend', SVG.chev);
+      const open = (e) => { e.preventDefault(); e.stopPropagation(); openPop(b, appsPop(), 'left'); };
+      b.addEventListener('click', open, true);
+      b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') open(e); });
+    });
+    (o.hide || []).forEach((s) => document.querySelectorAll(s).forEach((x) => x.classList.add('lsx-hidden')));
+    if (bar && !bar.querySelector('.lsx-gear')) {
+      if (o.help) { const h = el(`<button class="lsx-icon lsx-help" type="button" title="Help and keyboard shortcuts (?)" aria-label="Help and keyboard shortcuts">${SVG.help}</button>`); h.onclick = o.help; bar.appendChild(h); }
+      const g = el(`<button class="lsx-icon lsx-gear" type="button" title="Settings" aria-label="Settings" aria-haspopup="dialog" aria-expanded="false">${SVG.gear}</button>`);
+      g.onclick = () => openPop(g, settingsPop(o), 'right');
+      bar.appendChild(g);
+    }
+  }
+
+  /* adapters for the tools that predate the kit */
+  const ADAPT = {
+    graphscale: { brand: '#top .brand', bar: '#top', hide: ['#bSet'], data: ['labanalysis.', 'la_'], dataNote: 'your last project',
+      apply: () => { if (typeof window.redrawGraph === 'function') try { window.redrawGraph(); } catch (e) { } },
+      settings: { label: 'Workspace and report format…', run: () => { if (typeof window.workspaceDialog === 'function') window.workspaceDialog(); } } },
+    dnascale: { brand: '.topbar .brand', bar: '.topbar', toggle: '#btnTheme', hide: ['#btnTheme'], data: ['bw-'] },
+    qualityscale: { brand: '.topbar .brand', bar: '.topbar', toggle: '#btnTheme', hide: ['#btnTheme'], data: ['qs-'],
+      settings: { label: 'Thresholds and read limit…', run: () => { const t = document.querySelector('[data-t="settings"]'); if (t) t.click(); } } },
+    moleculescale: { brand: '.topbar .brand', bar: '.topbar', toggle: '#btnTheme', hide: ['#btnTheme'], data: ['ms-'], dataNote: 'your last structure' },
+    docscale: { brand: ['#dtop .brand', '#top .brand'], bar: ['#dtop', '#top'], hide: ['#dTheme', '#bSet'], data: ['ds.'], dataNote: 'all projects',
+      /* DocScale keeps its settings in a top-level const ST (shared global scope, not a window property) */
+      apply: (t) => { try { if (typeof ST !== 'undefined' && typeof window.applyTheme === 'function') { ST.theme = prefs.theme === 'system' ? 'auto' : prefs.theme; if (typeof window.saveSettings === 'function') window.saveSettings(); window.applyTheme(); } } catch (e) { } root.dataset.theme = t; },
+      settings: { label: 'Editor and paper settings…', when: () => { const a = document.getElementById('app'); return a && !a.classList.contains('hide'); }, run: () => { const b = document.getElementById('bSet'); if (b) b.click(); } } },
+  };
+  function mountAdapter() {
+    const ad = ADAPT[here]; if (!ad) return;
+    const bars = [].concat(ad.bar).map((s) => document.querySelector(s)).filter(Boolean);
+    [].concat(ad.brand).forEach((s, i) => { const b = document.querySelector(s), bar = bars.find((x) => x.contains(b)) || bars[i]; if (b && !b.dataset.lsx) mount({ ...ad, brand: b, bar, onTheme: null }); });
+    (ad.hide || []).forEach((s) => document.querySelectorAll(s).forEach((x) => x.classList.add('lsx-hidden')));
+  }
+  if (ADAPT[here]) {
+    const go = () => { mountAdapter(); applyTheme(); new MutationObserver(() => { cancelAnimationFrame(go.r); go.r = requestAnimationFrame(mountAdapter); }).observe(document.body, { childList: true, subtree: true }); };
+    if (document.readyState === 'complete') setTimeout(go, 0); else addEventListener('load', () => setTimeout(go, 0));
+  }
+
+  window.LabShell = { mount, TOOLS, here, prefs: () => ({ ...prefs }), resolved, setTheme: (t) => { prefs.theme = t; saveP(); applyTheme(); }, root: ROOT };
+})();
+</script>
 </head>
 <body data-ws="studio">
 <div id="app">
   <header id="top">
-    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMYWJTY2FsZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyNTYzZWIiLz4KICA8Y2lyY2xlIGN4PSIyOCIgY3k9IjI4IiByPSIxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8cGF0aCBkPSJNNDAgNDBsMTQgMTQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTkgMzNsNy04IDUgNiA3LTkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0LjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" width="22" height="22" alt="" style="vertical-align:-5px;margin-right:7px;border-radius:5px">Lab<b>Scale</b></div>
+    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJHcmFwaFNjYWxlIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNSIgZmlsbD0iIzI1NjNlYiIvPgogIDxwYXRoIGQ9Ik0xMyAxMnYzOWg0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIuNyIvPgogIDxnIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yOCI+CiAgICA8cmVjdCB4PSIxOSIgeT0iMzYiIHdpZHRoPSI3IiBoZWlnaHQ9IjEyIiByeD0iMS41Ii8+CiAgICA8cmVjdCB4PSIzMCIgeT0iMzAiIHdpZHRoPSI3IiBoZWlnaHQ9IjE4IiByeD0iMS41Ii8+CiAgICA8cmVjdCB4PSI0MSIgeT0iMjIiIHdpZHRoPSI3IiBoZWlnaHQ9IjI2IiByeD0iMS41Ii8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0xNyA0MS41IDIyLjUgMzguNSAzMy41IDI1IDQ0LjUgMTcuNSA1MCAxNC41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8ZyBmaWxsPSIjZmZmIj4KICAgIDxjaXJjbGUgY3g9IjIyLjUiIGN5PSIzOC41IiByPSIzLjQiLz4KICAgIDxjaXJjbGUgY3g9IjMzLjUiIGN5PSIyNSIgcj0iMy40Ii8+CiAgICA8Y2lyY2xlIGN4PSI0NC41IiBjeT0iMTcuNSIgcj0iMy40Ii8+CiAgPC9nPgo8L3N2Zz4K" width="22" height="22" alt="" style="vertical-align:-5px;margin-right:7px;border-radius:5px">Graph<b>Scale</b></div>
     <nav id="rtabs"></nav>
     <div class="sp"></div>
     <button id="bUndo" title="Undo (Ctrl+Z)">↶</button>
@@ -1725,14 +1958,14 @@ class PDFDoc{
     objs[cat-1]=`<< /Type /Catalog /Pages ${pagesObj} 0 R >>`;objs[pagesObj-1]=`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`;
     let out='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const offs=[];
     objs.forEach((o,i)=>{offs.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});
-    const xr=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n${offs.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R /Info << /Title (LabScale export) /Producer (LabScale) >> >>\nstartxref\n${xr}\n%%EOF`;
+    const xr=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n${offs.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R /Info << /Title (GraphScale export) /Producer (GraphScale) >> >>\nstartxref\n${xr}\n%%EOF`;
     const bytes=new Uint8Array(out.length);for(let i=0;i<out.length;i++)bytes[i]=out.charCodeAt(i)&255;return new Blob([bytes],{type:'application/pdf'})}
 }
 // ---- graph helpers ----
 function graphSize(g){return g.type==='multi'?[1100,720]:['heat','contour','surf3d','wire3d','scat3d'].includes(g.type)?[960,640]:g.type==='pie'||g.type==='polar'||g.type==='radar'?[760,620]:[960,600]}
 function drawGraphTo(c,g,W,H,pal=LIGHT,inLayout=false){const ch=new Chart(null,null,false);ch.getSheet=sheetById;ch.getGraph=graphById;ch.g=g;ch.draw(c,W,H,pal,false);if(!inLayout&&typeof drawMaster==='function')drawMaster(c,W,H)}
 function graphsToPDF(list){const doc=new PDFDoc(),stamp=new Date().toLocaleString();
-  list.forEach((g,i)=>{const[W,H]=graphSize(g);doc.addPage(W,H,(c)=>drawGraphTo(c,g,W,H),{footer:`${g.name}  ·  LabScale  ·  ${stamp}  ·  page ${i+1}/${list.length}`})});
+  list.forEach((g,i)=>{const[W,H]=graphSize(g);doc.addPage(W,H,(c)=>drawGraphTo(c,g,W,H),{footer:`${g.name}  ·  GraphScale  ·  ${stamp}  ·  page ${i+1}/${list.length}`})});
   return doc.build()}
 function graphToPNGUrl(g,scale=2){const[W,H]=graphSize(g),cv=document.createElement('canvas');cv.width=W*scale;cv.height=H*scale;const c=cv.getContext('2d');c.scale(scale,scale);drawGraphTo(c,g,W,H);return cv.toDataURL('image/png')}
 function exportPDF(list,name){if(!list.length)return alert('No graphs to export.');download(name,graphsToPDF(list))}
@@ -1741,7 +1974,7 @@ async function printHTML(html){
   a.innerHTML=html;await Promise.all([...a.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve()));
   const clean=()=>{a.innerHTML='';window.removeEventListener('afterprint',clean)};window.addEventListener('afterprint',clean);window.print()}
 function printGraphs(list){if(!list.length)return alert('No graphs to print.');
-  printHTML(list.map(g=>`<figure class="pf"><img src="${graphToPNGUrl(g,3)}" alt="${esc(g.name)}"><figcaption>${esc(g.name)} · LabScale</figcaption></figure>`).join(''))}
+  printHTML(list.map(g=>`<figure class="pf"><img src="${graphToPNGUrl(g,3)}" alt="${esc(g.name)}"><figcaption>${esc(g.name)} · GraphScale</figcaption></figure>`).join(''))}
 </script>
 <script>'use strict';
 // SVG export: a canvas-2D-compatible recording context that emits SVG markup.
@@ -2156,7 +2389,7 @@ function autoGraph(sh,x,ys){ys=[].concat(ys);const g=newGraph(sh,'scatter',ys.ma
 function addResult(title,where,html,meta={}){const r={id:uid(),title,where,time:new Date().toLocaleTimeString(),html,live:true,...meta};P.results.unshift(r);renderResults();$('#results').classList.remove('min');renderExplorer();return r}
 function renderResults(){$('#rlist').innerHTML=P.results.map(r=>`<div class="rc" data-id="${r.id}"><div class="h"><b>${esc(r.title)}</b><span class="note">${esc(r.where)} · ${esc(r.time)}</span><span class="sp"></span>${r.defId?`<label class="note" title="Re-run automatically when the data changes"><input type="checkbox" data-live="${r.id}" ${r.live?'checked':''}> auto-update</label><button data-recalc="${r.id}" title="Recalculate now">⟳</button><button data-batch="${r.id}" title="Run the same analysis on every other sheet">All sheets</button><button data-ally="${r.id}" title="Repeat for every other Y column">All Y</button><button data-dup="${r.id}" title="Reopen the dialog with these settings">Edit</button>`:''}<button data-rcopy="${r.id}" title="Copy as text">Copy</button><button class="kebab" type="button" data-rk="${r.id}" title="Result options" aria-label="Result options" aria-haspopup="menu">⋯</button><button class="x" data-rdel="${r.id}">✕</button></div>${r.html}</div>`).join('')||'<div class="note" style="padding:8px">Run an analysis from the Statistics, Fitting, Peaks, Signal or Multivariate tabs. Results appear here and update automatically when you change the data.</div>'}
 function reportBody(){return [...P.results].reverse().map(r=>`<div class="rc"><h3>${esc(r.title)} <small class="note">${esc(r.where)} · ${esc(r.time)}</small></h3>${r.html}</div>`).join('')+(P.graphs.length?'<h2>Graphs</h2>'+P.graphs.map(g=>`<figure class="pf"><img src="${graphToPNGUrl(g,2)}" alt="${esc(g.name)}" style="max-width:100%"><figcaption>${esc(g.name)}${g.desc?' — '+esc(g.desc):''}</figcaption></figure>`).join(''):'')}
-function exportReport(){reportExport('LabScale Report',()=>'<h1>LabScale Report</h1><p>'+new Date().toLocaleString()+'</p>'+reportBody())}
+function exportReport(){reportExport('GraphScale Report',()=>'<h1>GraphScale Report</h1><p>'+new Date().toLocaleString()+'</p>'+reportBody())}
 // ===== Column-op dialogs =====
 let lastScript='# example\nsheet Spectrum\nD = B*2\nrun peakfind x=A y=B thr=5\nplot line B\n';
 const COLOP={
@@ -2174,7 +2407,7 @@ const COLOP={
   rename(){const sh=curSheet(),n=prompt('Sheet name:',sh.name);if(n){snap();sh.name=n;dirty();renderTabs();renderExplorer()}},
   samples(){dialog({title:'Load Sample Data',fields:[{t:'sel',k:'s',label:'Dataset',def:'spectrum',opts:Object.entries(SAMPLES).map(([k,v])=>[k,v.label])}],ok:'Load',sheet:{cols:[]},onOk:a=>{snap();loadSample(a.s);dirty()}})},
   importFile(){$('#fileIn').click()},
-  saveProj(){download('labscale-project.json',new Blob([projectJSON()],{type:'application/json'}))},
+  saveProj(){download('graphscale-project.json',new Blob([projectJSON()],{type:'application/json'}))},
   csv(){const sh=curSheet();if(sh)download(sh.name+'.csv',new Blob([sheetToCSV(sh)],{type:'text/csv'}))},
   png(){const g=curGraph();if(g)chart.exportPNG(2,b=>download(g.name+'.png',b));else alert('Open a graph first.')},
   newsheet:newSheetCmd,
@@ -2184,13 +2417,13 @@ const COLOP={
   script(){dialog({title:'Script',fields:[{t:'area',k:'t',label:'Commands, one per line',def:lastScript}],sheet:{cols:[]},ok:'Run',hint:'<code>C = A*2+B</code> set a column · <code>sheet Name</code> switch sheet · <code>plot line B,C</code> plot columns · <code>run peakfind x=A y=B thr=5</code> run an analysis (any field name; columns by letter; <code>cols=B,C,D</code>). Lines starting with # are comments.',onOk:a=>{lastScript=a.t;try{const n=runScript(a.t);flash(`Script finished: ${n} command(s)`)}catch(e){alert(e.message)}}})},
   multi(){const gs=P.graphs.filter(g=>g.type!=='multi');if(gs.length<2)return alert('Create at least two graphs first.');dialog({title:'Multi-Panel Graph',fields:[{t:'msel',k:'ids',label:'Graphs to combine (Ctrl/Shift-click)',opts:gs.map(g=>[g.id,g.name]),def:[]},{t:'num',k:'cols',label:'Columns',def:2}],sheet:{cols:[]},onOk:a=>{const ids=a.ids.map(Number);if(ids.length<2)return alert('Pick at least two graphs.');snap();const m=graphDefaults(graphById(ids[0]).sheetId,'multi');m.id=uid();m.name=`Multi-panel ${m.id}`;m.children=ids;m.pcols=Math.max(1,Math.round(a.cols));m.prows=Math.ceil(ids.length/m.pcols);m.legend='none';P.graphs.push(m);openWin('graph',m.id);dirty()}})},
   pdf(){const g=curGraph();if(!g)return alert('Open a graph first.');exportPDF([g],g.name+'.pdf')},
-  pdfAll(){exportPDF(P.graphs,'labscale-graphs.pdf')},
+  pdfAll(){exportPDF(P.graphs,'graphscale-graphs.pdf')},
   svg(){const g=curGraph();if(!g)return alert('Open a graph first.');download(g.name+'.svg',graphToSVG(g))},
-  async share(){try{const html=await buildStandalone(ser());download('labscale-shared.html',new Blob([html],{type:'text/html'}));flash('Shared file created: it contains the app and all your data')}catch(e){alert(e.message)}},
+  async share(){try{const html=await buildStandalone(ser());download('graphscale-shared.html',new Blob([html],{type:'text/html'}));flash('Shared file created: it contains the app and all your data')}catch(e){alert(e.message)}},
   print(){const g=curGraph();if(!g)return alert('Open a graph first.');printGraphs([g])},
   printAll(){printGraphs(P.graphs)},
-  printReport(){printHTML('<h1>LabScale Report</h1><p>'+new Date().toLocaleString()+'</p>'+reportBody())},
-  help(){alert('LabScale\n\n• Worksheet: type or paste data, Shift-click for ranges, header inputs edit name/unit/comment, drop-downs set X/Y/Z/Err/Label.\n• Command line: C = sin(A)*B (A,B… are columns; i is the row).\n• Plot: select Y columns then choose a graph type. Drag to pan, wheel to zoom, double-click to reset.\n• Analysis tabs run statistics, fits, peaks, filters, PCA and more; results land in the Results Log, fit curves are drawn on the graph.\n• Samples button loads demo data.')}
+  printReport(){printHTML('<h1>GraphScale Report</h1><p>'+new Date().toLocaleString()+'</p>'+reportBody())},
+  help(){alert('GraphScale\n\n• Worksheet: type or paste data, Shift-click for ranges, header inputs edit name/unit/comment, drop-downs set X/Y/Z/Err/Label.\n• Command line: C = sin(A)*B (A,B… are columns; i is the row).\n• Plot: select Y columns then choose a graph type. Drag to pan, wheel to zoom, double-click to reset.\n• Analysis tabs run statistics, fits, peaks, filters, PCA and more; results land in the Results Log, fit curves are drawn on the graph.\n• Samples button loads demo data.')}
 };
 
 // ===== Ribbon =====
@@ -2334,7 +2567,7 @@ async function buildStandalone(projectTxt){
   let css='';const st=document.querySelector('style');if(st)css=st.textContent;else{const l=document.querySelector('link[rel=stylesheet]');if(l)css=await text(l.getAttribute('href'))}
   const scripts=[];for(const s of document.scripts){if(s.type==='application/json')continue;scripts.push(s.src?await text(s.getAttribute('src')):s.textContent)}
   const safe=t=>t.replace(/<\/script/gi,'<\\/script');
-  return`<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LabScale</title><style>${css}</style></head><body>${window.__SKEL}<script id="embedded-project" type="application/json">${projectTxt.replace(/</g,'\\u003c')}<\/script>\n${scripts.map(t=>'<script>'+safe(t)+'<\/script>').join('\n')}</body></html>`}
+  return`<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GraphScale</title><style>${css}</style></head><body>${window.__SKEL}<script id="embedded-project" type="application/json">${projectTxt.replace(/</g,'\\u003c')}<\/script>\n${scripts.map(t=>'<script>'+safe(t)+'<\/script>').join('\n')}</body></html>`}
 function embeddedProject(){const el=document.getElementById('embedded-project');if(!el||!el.textContent.trim())return null;const t=el.textContent;let h=t.length;for(let i=0;i<t.length;i+=Math.max(1,t.length>>10))h=(h*31+t.charCodeAt(i))|0;return{txt:t,hash:String(h)}}
 // ===== init =====
 function firstRun(){
@@ -3264,13 +3497,13 @@ async function graphRasterBlob(g,fmt,scale=2){const cv=graphCanvas(g,scale);if(f
 function pdfContentToPS(content,doc){const toks=content.match(/\((?:\\.|[^\\)])*\)|\[[^\]]*\]|\/\w+|[^\s]+/g)||[],fontMap={};doc.fonts.forEach(f=>fontMap[f.name]=f.base);let buf=[],out=[];const OP={q:'gsave',Q:'grestore',m:'moveto',l:'lineto',c:'curveto',h:'closepath',re:'rectpath',W:'clip',n:'newpath',f:'fill',S:'stroke',rg:'setrgbcolor',RG:'setrgbcolor',w:'setlinewidth',d:'setdash'};
   for(const t of toks){if(t==='cm'){out.push(`[${buf.join(' ')}] concat`);buf=[]}else if(t==='gs'){buf=[]}else if(t==='BT'||t==='ET'){}else if(t==='Tf'){out.push(`/${fontMap[buf[0].slice(1)]||'Helvetica'} findfont ${buf[1]} scalefont setfont`);buf=[]}else if(t==='Tj'){out.push(`0 0 moveto ${buf[0]} show`);buf=[]}else if(OP[t]){out.push((buf.length?buf.join(' ')+' ':'')+OP[t]);buf=[]}else buf.push(t)}return out.join('\n')}
 function graphToEPS(g){const doc=new PDFDoc(),[W,H]=graphSize(g);doc.addPage(W,H,c=>drawGraphTo(c,g,W,H),{footer:''});const pg=doc.pages[0],body=pdfContentToPS(pg.content,doc);
-  return new Blob([`%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 ${Math.ceil(pg.pw)} ${Math.ceil(pg.ph)}\n%%Creator: LabScale\n%%Pages: 1\n%%EndComments\n/rectpath { 4 2 roll moveto 1 index 0 rlineto 0 exch rlineto neg 0 rlineto closepath } bind def\n%%EndProlog\n${body}\nshowpage\n%%EOF\n`],{type:'application/postscript'})}
+  return new Blob([`%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 ${Math.ceil(pg.pw)} ${Math.ceil(pg.ph)}\n%%Creator: GraphScale\n%%Pages: 1\n%%EndComments\n/rectpath { 4 2 roll moveto 1 index 0 rlineto 0 exch rlineto neg 0 rlineto closepath } bind def\n%%EndProlog\n${body}\nshowpage\n%%EOF\n`],{type:'application/postscript'})}
 // ---- sheet → PDF / SQL / JSON ----
 function sheetToPDF(sh){const doc=new PDFDoc(),PW=841.89,PH=595.28,rowH=14,cw=84,perPage=Math.floor((PH-90)/rowH),colsPer=Math.floor((PW-90)/cw),n=NR(sh),stamp=new Date().toLocaleString();
   for(let c0=0;c0<sh.cols.length;c0+=colsPer)for(let r0=0;r0<Math.max(n,1);r0+=perPage){doc.addPage(PW,PH,c=>{c.font='600 9px Helvetica';c.fillStyle='#000';c.textAlign='left';c.fillText(`${sh.name} — columns ${colL(c0)}–${colL(Math.min(sh.cols.length,c0+colsPer)-1)}, rows ${r0+1}–${Math.min(n,r0+perPage)}`,40,28);
       const cols=sh.cols.slice(c0,c0+colsPer);c.fillStyle='#eef0f4';c.fillRect(40,38,40+cols.length*cw,rowH*2);c.fillStyle='#000';c.font='600 8px Helvetica';cols.forEach((col,j)=>{c.fillText(((col.name||colL(c0+j))).slice(0,16),84+j*cw,38+10);c.font='7px Helvetica';c.fillText(col.unit?`[${col.unit}]`:'',84+j*cw,38+rowH+9);c.font='600 8px Helvetica'});
       c.font='8px Helvetica';for(let r=r0;r<Math.min(n,r0+perPage);r++){const y=38+rowH*2+(r-r0)*rowH;c.fillStyle='#777';c.fillText(String(r+1),44,y+10);c.fillStyle='#000';cols.forEach((col,j)=>{const v=col.d[r];if(v===undefined||(typeof v==='number'&&Number.isNaN(v)))return;c.fillText(String(typeof v==='string'?v:fmtCell(col,v)).slice(0,16),84+j*cw,y+10)})}
-      c.strokeStyle='#ccc';c.lineWidth=.4;const yb=38+rowH*2+(Math.min(n,r0+perPage)-r0)*rowH;for(let k=0;k<=cols.length;k++){c.beginPath();c.moveTo(80+k*cw,38);c.lineTo(80+k*cw,yb);c.stroke()}},{pw:PW,ph:PH,margin:0,footer:`${sh.name} · LabScale · ${stamp}`})}
+      c.strokeStyle='#ccc';c.lineWidth=.4;const yb=38+rowH*2+(Math.min(n,r0+perPage)-r0)*rowH;for(let k=0;k<=cols.length;k++){c.beginPath();c.moveTo(80+k*cw,38);c.lineTo(80+k*cw,yb);c.stroke()}},{pw:PW,ph:PH,margin:0,footer:`${sh.name} · GraphScale · ${stamp}`})}
   return doc.build()}
 function sheetToSQL(sh){const t=(sh.name||'data').replace(/\W+/g,'_'),cn=sh.cols.map((c,i)=>(c.name||colL(i)).replace(/\W+/g,'_')||'col'+i),isNum=sh.cols.map(c=>c.d.every(v=>typeof v!=='string'));
   let s=`CREATE TABLE ${t} (\n  ${cn.map((n,i)=>`"${n}" ${isNum[i]?'REAL':'TEXT'}`).join(',\n  ')}\n);\n`;for(let r=0;r<NR(sh);r++)s+=`INSERT INTO ${t} VALUES (${sh.cols.map((c,i)=>{const v=c.d[r];return v===undefined||(typeof v==='number'&&Number.isNaN(v))?'NULL':typeof v==='string'?`'${v.replace(/'/g,"''")}'`:v}).join(', ')});\n`;return s}
@@ -3283,11 +3516,11 @@ async function animateGraph(g){if(typeof MediaRecorder==='undefined')return aler
   rec.stop();await done;download((g.name||'graph')+'.webm',new Blob(chunks,{type:'video/webm'}))}
 async function exportAllZip(fmt){if(!P.graphs.length)return alert('No graphs.');flash('Building ZIP…');const files=[];for(const g of P.graphs){const nm=g.name.replace(/[^\w\- ]+/g,'_');
     if(fmt==='svg')files.push({name:nm+'.svg',data:await graphToSVG(g).text()});else if(fmt==='pdf')files.push({name:nm+'.pdf',data:new Uint8Array(await graphsToPDF([g]).arrayBuffer())});else if(fmt==='eps')files.push({name:nm+'.eps',data:await graphToEPS(g).text()});else files.push({name:`${nm}.${fmt}`,data:new Uint8Array(await(await graphRasterBlob(g,fmt)).arrayBuffer())})}
-  download(`labscale-graphs-${fmt}.zip`,makeZip(files))}
+  download(`graphscale-graphs-${fmt}.zip`,makeZip(files))}
 const X2={
   raster(f){const g=curGraph();if(!g)return alert('Open a graph first.');graphRasterBlob(g,f).then(b=>download(`${g.name}.${f}`,b))},
   eps(){const g=curGraph();if(!g)return alert('Open a graph first.');download(g.name+'.eps',graphToEPS(g))},
-  xlsx(){download('labscale.xlsx',sheetsToXLSX(P.sheets.filter(s=>!s.isMatrix||true)))},
+  xlsx(){download('graphscale.xlsx',sheetsToXLSX(P.sheets.filter(s=>!s.isMatrix||true)))},
   xlsxOne(){const s=curSheet();if(s)download(s.name+'.xlsx',sheetsToXLSX([s]))},
   sheetPDF(){const s=curSheet();if(s)download(s.name+'.pdf',sheetToPDF(s))},
   sql(){const s=curSheet();if(s)download(s.name+'.sql',new Blob([sheetToSQL(s)],{type:'text/plain'}))},
@@ -3389,7 +3622,7 @@ function addPresetUI(dlg,id,fields){const fb=$('.fb',dlg);if(!fb)return;const li
   const dlgs=document.querySelectorAll('dialog');if(dlgs.length>before)addPresetUI(dlgs[dlgs.length-1],id,fields)}})();
 
 // ---------- project template ----------
-function saveProjectTemplate(){if(!confirm('Save a copy of this project with all worksheet data cleared (graphs, columns, formulas and analysis settings are kept)?'))return;const o=JSON.parse(ser());o.sheets.forEach(s=>{s.cols.forEach(c=>{c.d=[]});s.mask=[];s.cellF={};s.notes={}});o.results=[];download('labscale-template.json',new Blob([JSON.stringify(o)],{type:'application/json'}))}
+function saveProjectTemplate(){if(!confirm('Save a copy of this project with all worksheet data cleared (graphs, columns, formulas and analysis settings are kept)?'))return;const o=JSON.parse(ser());o.sheets.forEach(s=>{s.cols.forEach(c=>{c.d=[]});s.mask=[];s.cellF={};s.notes={}});o.results=[];download('graphscale-template.json',new Blob([JSON.stringify(o)],{type:'application/json'}))}
 
 // ---------- command palette ----------
 function allCommands(){const out=[];Object.entries(RIB).forEach(([tab,groups])=>groups.forEach(([gn,items])=>items.forEach(it=>out.push({label:it[0],where:`${tab} › ${gn}`,run:it[2],needsSheet:!['New sheet','Samples'].includes(it[0])}))));return out}
@@ -3581,10 +3814,10 @@ function pptxBlob(graphs,title){const EMU=914400,SW=12192000,SH=6858000,files=[]
   files.push({name:'ppt/slideLayouts/slideLayout1.xml',data:XH+`<p:sldLayout xmlns:a="${NS_A}" xmlns:r="${NS_R}" xmlns:p="${NS_P}" type="blank" preserve="1"><p:cSld name="Blank"><p:spTree>${grp}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>`});
   files.push({name:'ppt/slideLayouts/_rels/slideLayout1.xml.rels',data:relsXml([['rId1','slideMaster','../slideMasters/slideMaster1.xml']])});
   const fill3='<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>'.repeat(3),ln3='<a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln>'.repeat(3);
-  files.push({name:'ppt/theme/theme1.xml',data:XH+`<a:theme xmlns:a="${NS_A}" name="LabScale"><a:themeElements><a:clrScheme name="Lab"><a:dk1><a:sysClr val="windowText" lastClr="000000"/></a:dk1><a:lt1><a:sysClr val="window" lastClr="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="1F2937"/></a:dk2><a:lt2><a:srgbClr val="F3F4F6"/></a:lt2><a:accent1><a:srgbClr val="2563EB"/></a:accent1><a:accent2><a:srgbClr val="DC2626"/></a:accent2><a:accent3><a:srgbClr val="16A34A"/></a:accent3><a:accent4><a:srgbClr val="D97706"/></a:accent4><a:accent5><a:srgbClr val="7C3AED"/></a:accent5><a:accent6><a:srgbClr val="0891B2"/></a:accent6><a:hlink><a:srgbClr val="2563EB"/></a:hlink><a:folHlink><a:srgbClr val="7C3AED"/></a:folHlink></a:clrScheme><a:fontScheme name="Lab"><a:majorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont><a:minorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont></a:fontScheme><a:fmtScheme name="Lab"><a:fillStyleLst>${fill3}</a:fillStyleLst><a:lnStyleLst>${ln3}</a:lnStyleLst><a:effectStyleLst>${'<a:effectStyle><a:effectLst/></a:effectStyle>'.repeat(3)}</a:effectStyleLst><a:bgFillStyleLst>${fill3}</a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>`});
+  files.push({name:'ppt/theme/theme1.xml',data:XH+`<a:theme xmlns:a="${NS_A}" name="GraphScale"><a:themeElements><a:clrScheme name="Lab"><a:dk1><a:sysClr val="windowText" lastClr="000000"/></a:dk1><a:lt1><a:sysClr val="window" lastClr="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="1F2937"/></a:dk2><a:lt2><a:srgbClr val="F3F4F6"/></a:lt2><a:accent1><a:srgbClr val="2563EB"/></a:accent1><a:accent2><a:srgbClr val="DC2626"/></a:accent2><a:accent3><a:srgbClr val="16A34A"/></a:accent3><a:accent4><a:srgbClr val="D97706"/></a:accent4><a:accent5><a:srgbClr val="7C3AED"/></a:accent5><a:accent6><a:srgbClr val="0891B2"/></a:accent6><a:hlink><a:srgbClr val="2563EB"/></a:hlink><a:folHlink><a:srgbClr val="7C3AED"/></a:folHlink></a:clrScheme><a:fontScheme name="Lab"><a:majorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont><a:minorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont></a:fontScheme><a:fmtScheme name="Lab"><a:fillStyleLst>${fill3}</a:fillStyleLst><a:lnStyleLst>${ln3}</a:lnStyleLst><a:effectStyleLst>${'<a:effectStyle><a:effectLst/></a:effectStyle>'.repeat(3)}</a:effectStyleLst><a:bgFillStyleLst>${fill3}</a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>`});
   slides.forEach((s,i)=>{files.push({name:`ppt/slides/slide${i+1}.xml`,data:s.xml},{name:`ppt/slides/_rels/slide${i+1}.xml.rels`,data:s.rels},{name:`ppt/media/image${i+1}.png`,data:imgs[i]})});
   return makeZip(files)}
-function exportPPTX(){if(!P.graphs.length)return alert('There are no graphs to export.');flash('Building PowerPoint…');setTimeout(()=>{try{download('labscale-graphs.pptx',pptxBlob(P.graphs,'LabScale'))}catch(e){alert('PowerPoint export failed: '+e.message)}},30)}
+function exportPPTX(){if(!P.graphs.length)return alert('There are no graphs to export.');flash('Building PowerPoint…');setTimeout(()=>{try{download('graphscale-graphs.pptx',pptxBlob(P.graphs,'GraphScale'))}catch(e){alert('PowerPoint export failed: '+e.message)}},30)}
 
 // ---------- DOCX report ----------
 function docxBlob(html,title){const d=document.createElement('div');d.innerHTML=html;const body=[],media=[];let pid=1;
@@ -4308,7 +4541,7 @@ if(RIB.Quality){RIB.Quality[0]=analysisItems('Quality')}if(RIB.Multivariate)RIB.
 // ---- welcome screen ----
 function renderWelcome(){const e=document.getElementById('empty');if(!e||e.hidden)return;
   const hasData=P.sheets.length||P.graphs.length;
-  e.innerHTML=`<div class="wl"><h2>${hasData?'Pick something to work on':'Welcome to LabScale'}</h2><p class="note">${hasData?'Open a sheet or graph from the explorer, or start something new.':'Import data or try a sample to begin. Everything runs in your browser; nothing is uploaded.'}</p>
+  e.innerHTML=`<div class="wl"><h2>${hasData?'Pick something to work on':'Welcome to GraphScale'}</h2><p class="note">${hasData?'Open a sheet or graph from the explorer, or start something new.':'Import data or try a sample to begin. Everything runs in your browser; nothing is uploaded.'}</p>
   <div class="wcards">${[['+','New worksheet','Type or paste data','new'],['⇥','Import a file','CSV, Excel, JSON, HTML tables','imp'],['⚗︎','Load sample data','Spectra, kinetics, dose-response…','smp'],['⌘','Search commands','Find any analysis or chart (Ctrl+K)','pal'],['UCL','Control chart','SPC, capability, gage R&R','spc'],['?','Help and shortcuts','Press ? at any time','help']].map(([i,t,s,a])=>`<button class="wc" data-w="${a}"><span class="wi">${esc(i)}</span><b>${esc(t)}</b><span class="note">${esc(s)}</span></button>`).join('')}</div>
   <p class="note" style="margin-top:18px">Tip: choose a workspace layout (Classic ribbon, Studio, Minimal) in Settings ⚙︎.</p></div>`;
   e.onclick=ev=>{const b=ev.target.closest('[data-w]');if(!b)return;const a=b.dataset.w;({new:()=>COLOP.newsheet(),imp:()=>COLOP.importFile(),smp:()=>COLOP.samples(),pal:()=>openPalette(),spc:()=>{if(!curSheet())return flash('Load or create data first');openAnalysis('spc')},help:()=>helpDialog()})[a]()}}
@@ -4431,7 +4664,7 @@ function importWizard(file){file.arrayBuffer().then(buf=>{const u=new Uint8Array
 
 // ============ Guided tour ============
 const TOUR=[
- {sel:null,t:'Welcome to LabScale',x:'This 1-minute tour shows where things live. You can restart it any time from the welcome screen or Help.'},
+ {sel:null,t:'Welcome to GraphScale',x:'This 1-minute tour shows where things live. You can restart it any time from the welcome screen or Help.'},
  {sel:'#explorer',t:'Project explorer',x:'Every sheet, graph, report and result is listed here. Click to open; right-click or double-click to rename.'},
  {sel:'#rtabs',t:'Ribbon tabs',x:'File, Column and Plot hold data and chart tools. Statistics, Fitting, Signal, Multivariate and Quality hold the analyses.'},
  {sel:'#winbody',t:'Your workspace',x:'Type or paste data into a sheet, select columns, then pick a chart from the Plot tab. Drag on a graph to pan, scroll to zoom.'},
@@ -5018,8 +5251,8 @@ function setWorkspace(name,persist=true){if(!WORKSPACES.some(w=>w[0]===name))nam
     body.classList.toggle('noexp',true);body.classList.toggle('noprops',name==='minimal');res.classList.toggle('min',true)}
   document.documentElement.style.setProperty('--toph',document.getElementById('top').offsetHeight+'px');document.documentElement.style.setProperty('--wt',document.getElementById('wintabs').offsetHeight+'px');
   if(typeof redrawGraph==='function')setTimeout(redrawGraph,30)}
-function workspaceDialog(){dialog({title:'Settings',ok:'Apply',sheet:{cols:[]},hint:'Workspace changes how tools and panels are arranged. Tab hides every panel in Studio and Minimal. Your choice is remembered on this device.',fields:[{t:'sel',k:'ws',label:'Workspace',def:wsGet(),opts:WORKSPACES},{t:'sel',k:'th',label:'Theme',def:document.documentElement.dataset.theme||'auto',opts:[['auto','Follow system'],['light','Light'],['dark','Dark']]},{t:'sel',k:'rf',label:'Default report format',def:(()=>{try{return localStorage.getItem('la_report_fmt')||'pdf'}catch(e){return'pdf'}})(),opts:typeof REPORT_FORMATS!=='undefined'?REPORT_FORMATS:[['pdf','PDF']]}],
-  onOk:a=>{setWorkspace(a.ws);const r=document.documentElement;if(a.th==='auto')delete r.dataset.theme;else r.dataset.theme=a.th;try{if(a.th==='auto')localStorage.removeItem('labanalysis.theme');else localStorage.setItem('labanalysis.theme',a.th);localStorage.setItem('la_report_fmt',a.rf)}catch(e){}if(typeof redrawGraph==='function')redrawGraph()}})}
+function workspaceDialog(){dialog({title:'Settings',ok:'Apply',sheet:{cols:[]},hint:'Light and dark mode are under the gear icon at the top right and apply to all LabScale tools. Workspace changes how tools and panels are arranged. Tab hides every panel in Studio and Minimal. Your choice is remembered on this device.',fields:[{t:'sel',k:'ws',label:'Workspace',def:wsGet(),opts:WORKSPACES},{t:'sel',k:'rf',label:'Default report format',def:(()=>{try{return localStorage.getItem('la_report_fmt')||'pdf'}catch(e){return'pdf'}})(),opts:typeof REPORT_FORMATS!=='undefined'?REPORT_FORMATS:[['pdf','PDF']]}],
+  onOk:a=>{setWorkspace(a.ws);try{localStorage.setItem('la_report_fmt',a.rf)}catch(e){}if(typeof redrawGraph==='function')redrawGraph()}})}
 (function initWorkspace(){const top=document.getElementById('top');if(!document.getElementById('bSet')){const b=document.createElement('button');b.id='bSet';b.title='Settings (workspace, theme, report format)';b.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';top.append(b)}document.getElementById('bSet').onclick=workspaceDialog;
   document.getElementById('rtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||document.body.dataset.ws==='classic')return;const open=document.body.classList.contains('ribopen'),same=b.dataset.t===window.__ribTabPrev;document.body.classList.toggle('ribopen',!(open&&same));window.__ribTabPrev=b.dataset.t},true);
   document.getElementById('ribbon').addEventListener('click',e=>{if(document.body.dataset.ws!=='classic'&&e.target.closest('.rb'))setTimeout(()=>document.body.classList.remove('ribopen'),0)});
@@ -5621,7 +5854,7 @@ function cwStep4(b){
         const fig=`<figure style="margin:0;max-width:960px">${svg}</figure>`;
         if(p==='svgcode'){await navigator.clipboard.writeText(svg);cwMsg('SVG code copied')}else if(p==='embed'){await navigator.clipboard.writeText(fig);cwMsg('Embed code copied: paste it into any web page')}
         else{const doc=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(cw.g.title||cw.name)}</title><style>body{margin:0;padding:24px;background:${cwPal().bg};font-family:system-ui,sans-serif;display:flex;justify-content:center}figure{width:100%;max-width:960px}</style></head><body>${fig}</body></html>`;download(nm+'.html',new Blob([doc],{type:'text/html'}));cwMsg('Web page saved')}}
-      else if(p==='pptx'){download(nm+'.pptx',pptxBlob([cw.g],cw.g.title||'LabScale'));cwMsg('PowerPoint saved')}
+      else if(p==='pptx'){download(nm+'.pptx',pptxBlob([cw.g],cw.g.title||'GraphScale'));cwMsg('PowerPoint saved')}
       else if(p==='csv'){const sh=cw.sh,N=NR(sh),q=v=>{const s=v==null||(typeof v==='number'&&Number.isNaN(v))?'':String(v);return/[",\n;]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
         download(nm+'-data.csv',new Blob([[sh.cols.map((c,i)=>q(c.name||L(i))).join(',')].concat(Array.from({length:N},(_,r)=>sh.cols.map(c=>q(c.d[r])).join(','))).join('\n')],{type:'text/csv'}));cwMsg('CSV saved')}
       else if(p==='open')cwFinish();
@@ -5643,6 +5876,45 @@ function cwFinish(){const g=cwCommit();cwClose(true);openWin('graph',g.id);if(ty
     const sh=dawMade[dawMade.length-1];let off=false;try{off=localStorage.getItem('la_daw_off')==='1'}catch(e){}
     if(sh&&!off&&!sh.isMatrix&&dawProfile(sh).num.length){dawMade=[];dawArmed=0;clearTimeout(dawPending);dawPending=null;setTimeout(()=>cwStart(sh),150);return}
     return da.apply(this,arguments)};
+})();
+</script>
+<script>'use strict';
+// One-way MANOVA: Wilks, Pillai, Hotelling–Lawley and Roy with F approximations, plus univariate follow-up ANOVAs.
+(()=>{
+  const chol=S=>{const n=S.length,L=Array.from({length:n},()=>new Array(n).fill(0));
+    for(let i=0;i<n;i++)for(let j=0;j<=i;j++){let s=S[i][j];for(let k=0;k<j;k++)s-=L[i][k]*L[j][k];if(i===j){if(s<=1e-12)return null;L[i][i]=Math.sqrt(s)}else L[i][j]=s/L[j][j]}return L};
+  const lowerInv=L=>{const n=L.length,I=Array.from({length:n},()=>new Array(n).fill(0));
+    for(let c=0;c<n;c++)for(let i=0;i<n;i++){let s=i===c?1:0;for(let k=0;k<i;k++)s-=L[i][k]*I[k][c];I[i][c]=s/L[i][i]}return I};
+  const mul=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,v,k)=>s+v*B[k][j],0))),tr=A=>A[0].map((_,j)=>A.map(r=>r[j]));
+  def('manova1','Statistics','One-Way MANOVA',[col('g','Group column','x'),cols('ys','Response columns (two or more)','y'),ALPHA],({g:gi,ys,alpha},ctx)=>{
+    ys=ys.filter(c=>c!==gi);const p=ys.length;if(p<2)return warn('Select at least two response columns.');
+    const G=ctx.raw(gi),V=ys.map(c=>ctx.vals(c)),n0=Math.max(G.length,...V.map(v=>v.length)),rows=[];
+    for(let i=0;i<n0;i++)if(!rawBad(G[i])&&V.every(v=>Number.isFinite(v[i])))rows.push(i);
+    const lv=[...new Set(rows.map(i=>String(G[i])))],k=lv.length,N=rows.length;
+    if(k<2)return warn('The group column needs at least two groups.');if(N-k<p)return warn(`Too few observations: need at least ${p+k} complete rows.`);
+    const gm=new Array(p).fill(0),means=lv.map(()=>new Array(p).fill(0)),cnt=new Array(k).fill(0),gix=rows.map(i=>lv.indexOf(String(G[i])));
+    rows.forEach((i,r)=>{cnt[gix[r]]++;for(let j=0;j<p;j++){means[gix[r]][j]+=V[j][i];gm[j]+=V[j][i]}});
+    means.forEach((m,g)=>m.forEach((_,j)=>m[j]/=cnt[g]));gm.forEach((_,j)=>gm[j]/=N);
+    const Hm=Array.from({length:p},()=>new Array(p).fill(0)),Em=Array.from({length:p},()=>new Array(p).fill(0));
+    means.forEach((m,g)=>{for(let a=0;a<p;a++)for(let b=0;b<p;b++)Hm[a][b]+=cnt[g]*(m[a]-gm[a])*(m[b]-gm[b])});
+    rows.forEach((i,r)=>{const m=means[gix[r]];for(let a=0;a<p;a++)for(let b=0;b<p;b++)Em[a][b]+=(V[a][i]-m[a])*(V[b][i]-m[b])});
+    const L=chol(Em);if(!L)return warn('The within-group covariance matrix is singular (a response is constant or a linear combination of others).');
+    const Li=lowerInv(L),lam=Mx.jacobi(mul(mul(Li,Hm),tr(Li))).vals.map(v=>Math.max(0,v));
+    const vh=k-1,ve=N-k,s=Math.min(p,vh),m=(Math.abs(p-vh)-1)/2,nn=(ve-p-1)/2,out=[];
+    const wilks=lam.reduce((a,l)=>a/(1+l),1),t=p*p+vh*vh-5>0?Math.sqrt((p*p*vh*vh-4)/(p*p+vh*vh-5)):1,w=ve+vh-(p+vh+1)/2,d1w=p*vh,d2w=w*t-(p*vh-2)/2,Fw=(1-Math.pow(wilks,1/t))/Math.pow(wilks,1/t)*d2w/d1w;
+    out.push(['Wilks’ lambda',wilks,Fw,d1w,d2w]);
+    const pil=lam.reduce((a,l)=>a+l/(1+l),0),d1p=s*(2*m+s+1),d2p=s*(2*nn+s+1);out.push(['Pillai’s trace',pil,(d2p/d1p)*pil/(s-pil),d1p,d2p]);
+    const hl=lam.reduce((a,l)=>a+l,0),d2h=2*(s*nn+1);out.push(['Hotelling–Lawley trace',hl,d2h*hl/(s*s*(2*m+s+1)),d1p,d2h]);
+    const roy=Math.max(...lam),rr=Math.max(p,vh),d2r=ve-rr+vh;out.push(['Roy’s largest root',roy,roy*d2r/rr,rr,d2r]);
+    const rowsOut=out.map(([nm,v,F_,a,b])=>{const pv=Mx.fsf(F_,a,b);return[nm,F(v),F(F_),F(a),F(b),PV(pv)+(pv<alpha?' *':'')]});
+    const uni=ys.map((c,j)=>{const Fj=(Hm[j][j]/vh)/(Em[j][j]/ve),pv=Mx.fsf(Fj,vh,ve);return[ctx.name(c,true),F(Hm[j][j]),F(Em[j][j]),F(Fj),PV(pv)+(pv<alpha/p?' *':'')]});
+    const head=['Group','n',...ys.map(c=>'Mean '+ctx.name(c,true))];
+    return{html:KV([['Groups',k],['Responses',p],['Observations',N],['Hypothesis df',vh],['Error df',ve]])+
+      H('Multivariate tests')+T(['Statistic','Value','F','Num df','Den df','Prob>F'],rowsOut)+
+      `<p class="note">Pillai’s trace is the most robust to unequal covariance matrices. Roy’s F is an upper bound (its p-value is a lower bound). * p < α.</p>`+
+      H('Group means')+T(head,lv.map((l,g)=>[esc(l),cnt[g],...means[g].map(v=>F(v))]))+
+      H('Univariate follow-up ANOVAs')+T(['Response','SS between','SS within','F','Prob>F'],uni)+`<p class="note">* p < α / ${p} (Bonferroni across responses).</p>`};
+  });
 })();
 </script>
 </body>

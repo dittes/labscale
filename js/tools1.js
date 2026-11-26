@@ -35,7 +35,7 @@ function addPresetUI(dlg,id,fields){const fb=$('.fb',dlg);if(!fb)return;const li
   const dlgs=document.querySelectorAll('dialog');if(dlgs.length>before)addPresetUI(dlgs[dlgs.length-1],id,fields)}})();
 
 // ---------- project template ----------
-function saveProjectTemplate(){if(!confirm('Save a copy of this project with all worksheet data cleared (graphs, columns, formulas and analysis settings are kept)?'))return;const o=JSON.parse(ser());o.sheets.forEach(s=>{s.cols.forEach(c=>{c.d=[]});s.mask=[];s.cellF={};s.notes={}});o.results=[];download('labscale-template.json',new Blob([JSON.stringify(o)],{type:'application/json'}))}
+function saveProjectTemplate(){if(!confirm('Save a copy of this project with all worksheet data cleared (graphs, columns, formulas and analysis settings are kept)?'))return;const o=JSON.parse(ser());o.sheets.forEach(s=>{s.cols.forEach(c=>{c.d=[]});s.mask=[];s.cellF={};s.notes={}});o.results=[];download('graphscale-template.json',new Blob([JSON.stringify(o)],{type:'application/json'}))}
 
 // ---------- command palette ----------
 function allCommands(){const out=[];Object.entries(RIB).forEach(([tab,groups])=>groups.forEach(([gn,items])=>items.forEach(it=>out.push({label:it[0],where:`${tab} › ${gn}`,run:it[2],needsSheet:!['New sheet','Samples'].includes(it[0])}))));return out}

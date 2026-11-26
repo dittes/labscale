@@ -79,7 +79,7 @@ function autoGraph(sh,x,ys){ys=[].concat(ys);const g=newGraph(sh,'scatter',ys.ma
 function addResult(title,where,html,meta={}){const r={id:uid(),title,where,time:new Date().toLocaleTimeString(),html,live:true,...meta};P.results.unshift(r);renderResults();$('#results').classList.remove('min');renderExplorer();return r}
 function renderResults(){$('#rlist').innerHTML=P.results.map(r=>`<div class="rc" data-id="${r.id}"><div class="h"><b>${esc(r.title)}</b><span class="note">${esc(r.where)} · ${esc(r.time)}</span><span class="sp"></span>${r.defId?`<label class="note" title="Re-run automatically when the data changes"><input type="checkbox" data-live="${r.id}" ${r.live?'checked':''}> auto-update</label><button data-recalc="${r.id}" title="Recalculate now">⟳</button><button data-batch="${r.id}" title="Run the same analysis on every other sheet">All sheets</button><button data-ally="${r.id}" title="Repeat for every other Y column">All Y</button><button data-dup="${r.id}" title="Reopen the dialog with these settings">Edit</button>`:''}<button data-rcopy="${r.id}" title="Copy as text">Copy</button><button class="kebab" type="button" data-rk="${r.id}" title="Result options" aria-label="Result options" aria-haspopup="menu">⋯</button><button class="x" data-rdel="${r.id}">✕</button></div>${r.html}</div>`).join('')||'<div class="note" style="padding:8px">Run an analysis from the Statistics, Fitting, Peaks, Signal or Multivariate tabs. Results appear here and update automatically when you change the data.</div>'}
 function reportBody(){return [...P.results].reverse().map(r=>`<div class="rc"><h3>${esc(r.title)} <small class="note">${esc(r.where)} · ${esc(r.time)}</small></h3>${r.html}</div>`).join('')+(P.graphs.length?'<h2>Graphs</h2>'+P.graphs.map(g=>`<figure class="pf"><img src="${graphToPNGUrl(g,2)}" alt="${esc(g.name)}" style="max-width:100%"><figcaption>${esc(g.name)}${g.desc?' — '+esc(g.desc):''}</figcaption></figure>`).join(''):'')}
-function exportReport(){reportExport('LabScale Report',()=>'<h1>LabScale Report</h1><p>'+new Date().toLocaleString()+'</p>'+reportBody())}
+function exportReport(){reportExport('GraphScale Report',()=>'<h1>GraphScale Report</h1><p>'+new Date().toLocaleString()+'</p>'+reportBody())}
 // ===== Column-op dialogs =====
 let lastScript='# example\nsheet Spectrum\nD = B*2\nrun peakfind x=A y=B thr=5\nplot line B\n';
 const COLOP={
@@ -97,7 +97,7 @@ const COLOP={
   rename(){const sh=curSheet(),n=prompt('Sheet name:',sh.name);if(n){snap();sh.name=n;dirty();renderTabs();renderExplorer()}},
   samples(){dialog({title:'Load Sample Data',fields:[{t:'sel',k:'s',label:'Dataset',def:'spectrum',opts:Object.entries(SAMPLES).map(([k,v])=>[k,v.label])}],ok:'Load',sheet:{cols:[]},onOk:a=>{snap();loadSample(a.s);dirty()}})},
   importFile(){$('#fileIn').click()},
-  saveProj(){download('labscale-project.json',new Blob([projectJSON()],{type:'application/json'}))},
+  saveProj(){download('graphscale-project.json',new Blob([projectJSON()],{type:'application/json'}))},
   csv(){const sh=curSheet();if(sh)download(sh.name+'.csv',new Blob([sheetToCSV(sh)],{type:'text/csv'}))},
   png(){const g=curGraph();if(g)chart.exportPNG(2,b=>download(g.name+'.png',b));else alert('Open a graph first.')},
   newsheet:newSheetCmd,
@@ -107,13 +107,13 @@ const COLOP={
   script(){dialog({title:'Script',fields:[{t:'area',k:'t',label:'Commands, one per line',def:lastScript}],sheet:{cols:[]},ok:'Run',hint:'<code>C = A*2+B</code> set a column · <code>sheet Name</code> switch sheet · <code>plot line B,C</code> plot columns · <code>run peakfind x=A y=B thr=5</code> run an analysis (any field name; columns by letter; <code>cols=B,C,D</code>). Lines starting with # are comments.',onOk:a=>{lastScript=a.t;try{const n=runScript(a.t);flash(`Script finished: ${n} command(s)`)}catch(e){alert(e.message)}}})},
   multi(){const gs=P.graphs.filter(g=>g.type!=='multi');if(gs.length<2)return alert('Create at least two graphs first.');dialog({title:'Multi-Panel Graph',fields:[{t:'msel',k:'ids',label:'Graphs to combine (Ctrl/Shift-click)',opts:gs.map(g=>[g.id,g.name]),def:[]},{t:'num',k:'cols',label:'Columns',def:2}],sheet:{cols:[]},onOk:a=>{const ids=a.ids.map(Number);if(ids.length<2)return alert('Pick at least two graphs.');snap();const m=graphDefaults(graphById(ids[0]).sheetId,'multi');m.id=uid();m.name=`Multi-panel ${m.id}`;m.children=ids;m.pcols=Math.max(1,Math.round(a.cols));m.prows=Math.ceil(ids.length/m.pcols);m.legend='none';P.graphs.push(m);openWin('graph',m.id);dirty()}})},
   pdf(){const g=curGraph();if(!g)return alert('Open a graph first.');exportPDF([g],g.name+'.pdf')},
-  pdfAll(){exportPDF(P.graphs,'labscale-graphs.pdf')},
+  pdfAll(){exportPDF(P.graphs,'graphscale-graphs.pdf')},
   svg(){const g=curGraph();if(!g)return alert('Open a graph first.');download(g.name+'.svg',graphToSVG(g))},
-  async share(){try{const html=await buildStandalone(ser());download('labscale-shared.html',new Blob([html],{type:'text/html'}));flash('Shared file created: it contains the app and all your data')}catch(e){alert(e.message)}},
+  async share(){try{const html=await buildStandalone(ser());download('graphscale-shared.html',new Blob([html],{type:'text/html'}));flash('Shared file created: it contains the app and all your data')}catch(e){alert(e.message)}},
   print(){const g=curGraph();if(!g)return alert('Open a graph first.');printGraphs([g])},
   printAll(){printGraphs(P.graphs)},
-  printReport(){printHTML('<h1>LabScale Report</h1><p>'+new Date().toLocaleString()+'</p>'+reportBody())},
-  help(){alert('LabScale\n\n• Worksheet: type or paste data, Shift-click for ranges, header inputs edit name/unit/comment, drop-downs set X/Y/Z/Err/Label.\n• Command line: C = sin(A)*B (A,B… are columns; i is the row).\n• Plot: select Y columns then choose a graph type. Drag to pan, wheel to zoom, double-click to reset.\n• Analysis tabs run statistics, fits, peaks, filters, PCA and more; results land in the Results Log, fit curves are drawn on the graph.\n• Samples button loads demo data.')}
+  printReport(){printHTML('<h1>GraphScale Report</h1><p>'+new Date().toLocaleString()+'</p>'+reportBody())},
+  help(){alert('GraphScale\n\n• Worksheet: type or paste data, Shift-click for ranges, header inputs edit name/unit/comment, drop-downs set X/Y/Z/Err/Label.\n• Command line: C = sin(A)*B (A,B… are columns; i is the row).\n• Plot: select Y columns then choose a graph type. Drag to pan, wheel to zoom, double-click to reset.\n• Analysis tabs run statistics, fits, peaks, filters, PCA and more; results land in the Results Log, fit curves are drawn on the graph.\n• Samples button loads demo data.')}
 };
 
 // ===== Ribbon =====
@@ -257,7 +257,7 @@ async function buildStandalone(projectTxt){
   let css='';const st=document.querySelector('style');if(st)css=st.textContent;else{const l=document.querySelector('link[rel=stylesheet]');if(l)css=await text(l.getAttribute('href'))}
   const scripts=[];for(const s of document.scripts){if(s.type==='application/json')continue;scripts.push(s.src?await text(s.getAttribute('src')):s.textContent)}
   const safe=t=>t.replace(/<\/script/gi,'<\\/script');
-  return`<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LabScale</title><style>${css}</style></head><body>${window.__SKEL}<script id="embedded-project" type="application/json">${projectTxt.replace(/</g,'\\u003c')}</script>\n${scripts.map(t=>'<script>'+safe(t)+'</script>').join('\n')}</body></html>`}
+  return`<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GraphScale</title><style>${css}</style></head><body>${window.__SKEL}<script id="embedded-project" type="application/json">${projectTxt.replace(/</g,'\\u003c')}</script>\n${scripts.map(t=>'<script>'+safe(t)+'</script>').join('\n')}</body></html>`}
 function embeddedProject(){const el=document.getElementById('embedded-project');if(!el||!el.textContent.trim())return null;const t=el.textContent;let h=t.length;for(let i=0;i<t.length;i+=Math.max(1,t.length>>10))h=(h*31+t.charCodeAt(i))|0;return{txt:t,hash:String(h)}}
 // ===== init =====
 function firstRun(){

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpectraScale — Spectra</title>
+<meta name="description" content="View and process UV-Vis, IR, Raman, NMR and mass spectra: JCAMP-DX and CSV import, baseline correction, smoothing, derivatives, peak picking, integration and Beer–Lambert calibration, entirely in your browser.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+  #plot { position: relative; user-select: none; }
+  #plot svg { cursor: crosshair; }
+  #sel { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--accent) 18%, transparent); border-left: 1px solid var(--accent); border-right: 1px solid var(--accent); pointer-events: none; display: none; }
+  .list .it input[type=checkbox] { margin: 0; }
+</style>
+<script src="../kit/shell.js"></script>
+</head>
+<body>
+<div id="app">
+  <header class="topbar"></header>
+  <div class="body">
+    <aside><div class="pane" id="side"></div></aside>
+    <main id="main"></main>
+    <aside class="right"><div class="pane" id="right"></div></aside>
+  </div>
+  <footer id="status"></footer>
+</div>
+<script src="../kit/kit.js"></script>
+<script src="../kit/pdf.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

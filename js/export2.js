@@ -32,13 +32,13 @@ async function graphRasterBlob(g,fmt,scale=2){const cv=graphCanvas(g,scale);if(f
 function pdfContentToPS(content,doc){const toks=content.match(/\((?:\\.|[^\\)])*\)|\[[^\]]*\]|\/\w+|[^\s]+/g)||[],fontMap={};doc.fonts.forEach(f=>fontMap[f.name]=f.base);let buf=[],out=[];const OP={q:'gsave',Q:'grestore',m:'moveto',l:'lineto',c:'curveto',h:'closepath',re:'rectpath',W:'clip',n:'newpath',f:'fill',S:'stroke',rg:'setrgbcolor',RG:'setrgbcolor',w:'setlinewidth',d:'setdash'};
   for(const t of toks){if(t==='cm'){out.push(`[${buf.join(' ')}] concat`);buf=[]}else if(t==='gs'){buf=[]}else if(t==='BT'||t==='ET'){}else if(t==='Tf'){out.push(`/${fontMap[buf[0].slice(1)]||'Helvetica'} findfont ${buf[1]} scalefont setfont`);buf=[]}else if(t==='Tj'){out.push(`0 0 moveto ${buf[0]} show`);buf=[]}else if(OP[t]){out.push((buf.length?buf.join(' ')+' ':'')+OP[t]);buf=[]}else buf.push(t)}return out.join('\n')}
 function graphToEPS(g){const doc=new PDFDoc(),[W,H]=graphSize(g);doc.addPage(W,H,c=>drawGraphTo(c,g,W,H),{footer:''});const pg=doc.pages[0],body=pdfContentToPS(pg.content,doc);
-  return new Blob([`%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 ${Math.ceil(pg.pw)} ${Math.ceil(pg.ph)}\n%%Creator: LabScale\n%%Pages: 1\n%%EndComments\n/rectpath { 4 2 roll moveto 1 index 0 rlineto 0 exch rlineto neg 0 rlineto closepath } bind def\n%%EndProlog\n${body}\nshowpage\n%%EOF\n`],{type:'application/postscript'})}
+  return new Blob([`%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 ${Math.ceil(pg.pw)} ${Math.ceil(pg.ph)}\n%%Creator: GraphScale\n%%Pages: 1\n%%EndComments\n/rectpath { 4 2 roll moveto 1 index 0 rlineto 0 exch rlineto neg 0 rlineto closepath } bind def\n%%EndProlog\n${body}\nshowpage\n%%EOF\n`],{type:'application/postscript'})}
 // ---- sheet → PDF / SQL / JSON ----
 function sheetToPDF(sh){const doc=new PDFDoc(),PW=841.89,PH=595.28,rowH=14,cw=84,perPage=Math.floor((PH-90)/rowH),colsPer=Math.floor((PW-90)/cw),n=NR(sh),stamp=new Date().toLocaleString();
   for(let c0=0;c0<sh.cols.length;c0+=colsPer)for(let r0=0;r0<Math.max(n,1);r0+=perPage){doc.addPage(PW,PH,c=>{c.font='600 9px Helvetica';c.fillStyle='#000';c.textAlign='left';c.fillText(`${sh.name} — columns ${colL(c0)}–${colL(Math.min(sh.cols.length,c0+colsPer)-1)}, rows ${r0+1}–${Math.min(n,r0+perPage)}`,40,28);
       const cols=sh.cols.slice(c0,c0+colsPer);c.fillStyle='#eef0f4';c.fillRect(40,38,40+cols.length*cw,rowH*2);c.fillStyle='#000';c.font='600 8px Helvetica';cols.forEach((col,j)=>{c.fillText(((col.name||colL(c0+j))).slice(0,16),84+j*cw,38+10);c.font='7px Helvetica';c.fillText(col.unit?`[${col.unit}]`:'',84+j*cw,38+rowH+9);c.font='600 8px Helvetica'});
       c.font='8px Helvetica';for(let r=r0;r<Math.min(n,r0+perPage);r++){const y=38+rowH*2+(r-r0)*rowH;c.fillStyle='#777';c.fillText(String(r+1),44,y+10);c.fillStyle='#000';cols.forEach((col,j)=>{const v=col.d[r];if(v===undefined||(typeof v==='number'&&Number.isNaN(v)))return;c.fillText(String(typeof v==='string'?v:fmtCell(col,v)).slice(0,16),84+j*cw,y+10)})}
-      c.strokeStyle='#ccc';c.lineWidth=.4;const yb=38+rowH*2+(Math.min(n,r0+perPage)-r0)*rowH;for(let k=0;k<=cols.length;k++){c.beginPath();c.moveTo(80+k*cw,38);c.lineTo(80+k*cw,yb);c.stroke()}},{pw:PW,ph:PH,margin:0,footer:`${sh.name} · LabScale · ${stamp}`})}
+      c.strokeStyle='#ccc';c.lineWidth=.4;const yb=38+rowH*2+(Math.min(n,r0+perPage)-r0)*rowH;for(let k=0;k<=cols.length;k++){c.beginPath();c.moveTo(80+k*cw,38);c.lineTo(80+k*cw,yb);c.stroke()}},{pw:PW,ph:PH,margin:0,footer:`${sh.name} · GraphScale · ${stamp}`})}
   return doc.build()}
 function sheetToSQL(sh){const t=(sh.name||'data').replace(/\W+/g,'_'),cn=sh.cols.map((c,i)=>(c.name||colL(i)).replace(/\W+/g,'_')||'col'+i),isNum=sh.cols.map(c=>c.d.every(v=>typeof v!=='string'));
   let s=`CREATE TABLE ${t} (\n  ${cn.map((n,i)=>`"${n}" ${isNum[i]?'REAL':'TEXT'}`).join(',\n  ')}\n);\n`;for(let r=0;r<NR(sh);r++)s+=`INSERT INTO ${t} VALUES (${sh.cols.map((c,i)=>{const v=c.d[r];return v===undefined||(typeof v==='number'&&Number.isNaN(v))?'NULL':typeof v==='string'?`'${v.replace(/'/g,"''")}'`:v}).join(', ')});\n`;return s}
@@ -51,11 +51,11 @@ async function animateGraph(g){if(typeof MediaRecorder==='undefined')return aler
   rec.stop();await done;download((g.name||'graph')+'.webm',new Blob(chunks,{type:'video/webm'}))}
 async function exportAllZip(fmt){if(!P.graphs.length)return alert('No graphs.');flash('Building ZIP…');const files=[];for(const g of P.graphs){const nm=g.name.replace(/[^\w\- ]+/g,'_');
     if(fmt==='svg')files.push({name:nm+'.svg',data:await graphToSVG(g).text()});else if(fmt==='pdf')files.push({name:nm+'.pdf',data:new Uint8Array(await graphsToPDF([g]).arrayBuffer())});else if(fmt==='eps')files.push({name:nm+'.eps',data:await graphToEPS(g).text()});else files.push({name:`${nm}.${fmt}`,data:new Uint8Array(await(await graphRasterBlob(g,fmt)).arrayBuffer())})}
-  download(`labscale-graphs-${fmt}.zip`,makeZip(files))}
+  download(`graphscale-graphs-${fmt}.zip`,makeZip(files))}
 const X2={
   raster(f){const g=curGraph();if(!g)return alert('Open a graph first.');graphRasterBlob(g,f).then(b=>download(`${g.name}.${f}`,b))},
   eps(){const g=curGraph();if(!g)return alert('Open a graph first.');download(g.name+'.eps',graphToEPS(g))},
-  xlsx(){download('labscale.xlsx',sheetsToXLSX(P.sheets.filter(s=>!s.isMatrix||true)))},
+  xlsx(){download('graphscale.xlsx',sheetsToXLSX(P.sheets.filter(s=>!s.isMatrix||true)))},
   xlsxOne(){const s=curSheet();if(s)download(s.name+'.xlsx',sheetsToXLSX([s]))},
   sheetPDF(){const s=curSheet();if(s)download(s.name+'.pdf',sheetToPDF(s))},
   sql(){const s=curSheet();if(s)download(s.name+'.sql',new Blob([sheetToSQL(s)],{type:'text/plain'}))},

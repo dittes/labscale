@@ -9,10 +9,13 @@ def inline(m):
     js = (root / m.group(1)).read_text().replace('</script', '<\\/script')
     return '<script>' + js + '</script>'
 html = re.sub(r'<script src="(js/[^"]+)"></script>', inline, html)
+# shared LabScale shell (tool switcher, settings): inline its CSS and JS; tool links then point to labscale.org
+shell_css = (root / 'kit/shell.css').read_text()
+html = re.sub(r'<script src="kit/shell.js"></script>', lambda m: '<style data-lsx="1">' + shell_css + '</style>' + inline(re.match(r'(.*)', 'kit/shell.js')), html)
 import base64
-svg = base64.b64encode((root / 'favicon.svg').read_bytes()).decode()
+svg = base64.b64encode((root / 'graphscale.svg').read_bytes()).decode()
 uri = 'data:image/svg+xml;base64,' + svg
-html = html.replace('src="favicon.svg"', 'src="' + uri + '"').replace('href="favicon.svg"', 'href="' + uri + '"')
-html = re.sub(r'<link rel="(icon|apple-touch-icon)" href="(favicon-32|apple-touch-icon)\.png"[^>]*>\n?', '', html)
+html = html.replace('src="graphscale.svg"', 'src="' + uri + '"').replace('href="graphscale.svg"', 'href="' + uri + '"')
+html = re.sub(r'<link rel="(icon|apple-touch-icon)" href="graphscale-(32|180)\.png"[^>]*>\n?', '', html)
 (root / 'labscale-standalone.html').write_text(html)
 print('wrote labscale-standalone.html', len(html), 'bytes')

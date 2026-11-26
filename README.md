@@ -1,15 +1,24 @@
 # LabScale
 
-**labscale.org** – start page: `index.html` (animated landing page, “Open” button), workbench: `app.html`, legal pages: `imprint.html`. Single-file offline build: `labscale-standalone.html` (run `python3 build.py`).
+**labscale.org** – LabScale is the family of ten browser tools. Start page: `index.html` (animated landing page), **GraphScale** (data analysis and graphing workbench, icon `graphscale.svg`): `app.html`, legal pages: `imprint.html`. Single-file offline build: `labscale-standalone.html` (run `python3 build.py`).
 
-The start page presents the whole family under the headline "Raw data in, usable results out." Four companion apps live in their own folders, each with its own README:
+The start page presents the whole family under the headline "Raw data in, usable results out." GraphScale is described below; the other nine tools live in their own folders, each with its own README:
 
 - **DNAScale** (`dnascale/`): Sanger traces, alignments, contig assembly and sequence analysis.
 - **QualityScale** (`qualityscale/`): quality control for sequencing reads (FASTQ / FASTA), flow-cell maps, trim advisor and sample comparison.
 - **MoleculeScale** (`moleculescale/`): 3D editor and viewer for molecules, proteins and crystals.
 - **DocScale** (`docscale/`): editor for lab books, reports and papers (LaTeX / Markdown, live preview, many export formats).
+- **AssayScale** (`assayscale/`): plate layouts, ELISA / plate-reader standard curves (4PL, 5PL, weighting, LLOQ/ULOQ) and qPCR relative quantification with melt curves.
+- **GelScale** (`gelscale/`): lanes, bands, ladder sizing and loading-control-normalised densitometry for gels and western blots, with an analysis log.
+- **FlowScale** (`flowscale/`): FCS files, compensation, density plots, hierarchical gating and population statistics across samples.
+- **SpectraScale** (`spectrascale/`): UV-Vis, IR, Raman, NMR and MS spectra (JCAMP-DX, CSV), baselines, smoothing, peaks, integrals and Beer–Lambert calibration.
+- **CalcScale** (`calcscale/`): everyday lab calculators (molarity, dilutions, buffers, formula weight, nucleic acid and protein concentration, centrifuge, cell counts).
 
-A browser-based data analysis and graphing workbench for scientists and engineers. No build step, no dependencies: open `app.html` in a browser.
+The five newer tools share the design tokens and helpers in `kit/`. All ten tools share the top-bar shell (`kit/shell.js`: tool switcher, settings with light/dark mode) and follow `STYLEGUIDE.md`; the living style guide is `kit/styleguide.html`.
+
+## GraphScale
+
+A browser-based data analysis and graphing workbench for scientists and engineers (formerly called LabScale, the name the whole family now carries). No build step, no dependencies: open `app.html` in a browser.
 
 ## Features
 

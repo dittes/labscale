@@ -97,7 +97,7 @@ function importWizard(file){file.arrayBuffer().then(buf=>{const u=new Uint8Array
 
 // ============ Guided tour ============
 const TOUR=[
- {sel:null,t:'Welcome to LabScale',x:'This 1-minute tour shows where things live. You can restart it any time from the welcome screen or Help.'},
+ {sel:null,t:'Welcome to GraphScale',x:'This 1-minute tour shows where things live. You can restart it any time from the welcome screen or Help.'},
  {sel:'#explorer',t:'Project explorer',x:'Every sheet, graph, report and result is listed here. Click to open; right-click or double-click to rename.'},
  {sel:'#rtabs',t:'Ribbon tabs',x:'File, Column and Plot hold data and chart tools. Statistics, Fitting, Signal, Multivariate and Quality hold the analyses.'},
  {sel:'#winbody',t:'Your workspace',x:'Type or paste data into a sheet, select columns, then pick a chart from the Plot tab. Drag on a graph to pan, scroll to zoom.'},
